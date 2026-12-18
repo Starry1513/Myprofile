@@ -1,0 +1,27 @@
+{
+  "source": "https://github.com/PenguinDevs/PortfolioSite",
+  "copyright": "Copyright (c) 2026 Jason Yi",
+  "license": "MIT",
+  "licenseFile": "LICENSE.txt",
+  "assets": [
+    "alley.glb",
+    "pedestal.glb",
+    "sign.glb",
+    "lever.glb",
+    "keycap.glb",
+    "colour_palette.webp"
+  ],
+  "adaptedCode": [
+    "../../InkEdges.jsx",
+    "../../SceneMaterials.jsx",
+    "../../ReferenceModels.jsx"
+  ],
+  "font": {
+    "name": "Just Another Hand",
+    "author": "Astigmatic (AOETI)",
+    "source": "https://github.com/google/fonts/tree/main/apache/justanotherhand",
+    "license": "Apache-2.0",
+    "licenseFile": "../fonts/LICENSE-JustAnotherHand.txt"
+  },
+  "sourceRevision": "17f444a29477308977d42e57c5821a783e5c52b7"
+}

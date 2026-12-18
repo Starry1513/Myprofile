@@ -1,0 +1,27 @@
+{
+  "capturedOn": "2026-10-06",
+  "assets": [
+    {
+      "files": ["uslike-landing.webp", "uslike-conversation.webp"],
+      "kind": "screenshot",
+      "project": "Uslike",
+      "source": "https://uslike-landing-public.vercel.app/",
+      "sourceCode": "https://github.com/LongEast/uslike/blob/main/src/components/Landing.jsx",
+      "notes": "Screenshots of the public landing page and its conversation demonstration, captured at 1440 × 1000 and converted to WebP. Original interface text and example conversation are preserved."
+    },
+    {
+      "files": ["cohort-dashboard.webp"],
+      "kind": "screenshot",
+      "project": "Hip Fracture Cohort Builder",
+      "source": "https://hip-fracture-cohort-builder.vercel.app/",
+      "notes": "Screenshot of the public application's initial state, captured at 1440 × 1000 after chart animations settled. Displayed counts belong to the application's preview and are not portfolio performance claims."
+    },
+    {
+      "files": ["urbantrip-system.svg"],
+      "kind": "original-illustration",
+      "project": "UrbanTrip",
+      "source": "https://github.com/Suzuran555/travel/blob/main/tech_report/ijcai26_official/Antarctic%20penguins.tex",
+      "notes": "An original architecture illustration of the report's four-stage pipeline. This is a system diagram, not a screenshot or claim that the project has a graphical application. No benchmark figures or fictional itinerary data are included."
+    }
+  ]
+}

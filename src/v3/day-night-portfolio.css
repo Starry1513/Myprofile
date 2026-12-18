@@ -1,0 +1,998 @@
+@font-face {
+  font-family: "Just Another Hand";
+  src: url("./assets/fonts/justanotherhand_regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+html.v3-document,body.v3-page {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+body.v3-page #root {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+
+.v3-portfolio,.v3-portfolio *,.v3-portfolio *::before,.v3-portfolio *::after {
+  box-sizing: border-box;
+}
+
+.v3-portfolio {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--v3-background);
+  color: var(--v3-ink);
+  font-family: "Patrick Hand", "LXGW WenKai", cursive;
+  touch-action: pinch-zoom;
+  transition: background-color .5s,color .5s;
+}
+
+.v3-scene-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.v3-world-canvas {
+  position: absolute!important;
+  inset: 0;
+  touch-action: pinch-zoom;
+}
+
+.v3-portfolio button,.v3-portfolio a {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.v3-portfolio button {
+  cursor: pointer;
+}
+
+.v3-portfolio button:focus-visible,.v3-portfolio a:focus-visible {
+  outline: 3px solid #6495bd;
+  outline-offset: 4px;
+}
+
+.v3-sr-only {
+  position: absolute!important;
+  width: 1px!important;
+  height: 1px!important;
+  padding: 0!important;
+  margin: -1px!important;
+  overflow: hidden!important;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0!important;
+}
+
+.v3-footer-nav {
+  position: absolute;
+  bottom: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+}
+
+.v3-footer-nav__track {
+  display: grid;
+  grid-template-columns: repeat(3,125px);
+  align-items: center;
+  text-align: center;
+}
+
+.v3-footer-nav button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 2px 17px;
+  border: 0;
+  background: none;
+  color: var(--v3-muted);
+  font-size: 20px;
+  line-height: 1;
+  transition: color .2s,transform .2s;
+}
+
+.v3-footer-nav button.is-active,.v3-footer-nav button:hover {
+  color: var(--v3-ink);
+}
+
+.v3-footer-nav button span {
+  position: absolute;
+  bottom: 2px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.v3-footer-nav button.is-active span {
+  opacity: 1;
+}
+
+.v3-credits-button {
+  position: absolute;
+  bottom: 20px;
+  right: 22px;
+  z-index: 16;
+  font-size: 12px!important;
+  opacity: .62;
+  background: none;
+  border: 0;
+  color: var(--v3-ink);
+  padding: 5px;
+}
+
+.v3-credits-button:hover {
+  opacity: 1;
+}
+
+.v3-world-html {
+  color: var(--v3-world-ink);
+  font-family: "Patrick Hand", "LXGW WenKai", cursive;
+  line-height: 1.3;
+  text-align: left;
+  pointer-events: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.v3-world-html h1,.v3-world-html h2,.v3-world-html h3,.v3-world-html p {
+  margin: 0;
+}
+
+.v3-world-html button,.v3-world-html a {
+  font-family: inherit;
+}
+
+.v3-world-html a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.v3-world-html button,.v3-world-project-actions a,.v3-world-contact a {
+  background: var(--v3-world-button);
+  color: var(--v3-world-ink);
+  border: 1px solid var(--v3-world-border);
+  border-radius: 5px;
+  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform .16s,background .2s;
+  cursor: pointer;
+}
+
+.v3-world-html button:hover,.v3-world-project-actions a:hover,.v3-world-contact a:hover {
+  transform: rotate(-3deg);
+}
+
+.v3-world-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-size: 13px;
+  color: var(--v3-world-muted);
+  margin-bottom: 7px!important;
+}
+
+.v3-world-meta {
+  font-size: 14px;
+  color: var(--v3-world-muted);
+}
+
+.v3-world-hero {
+  width: 490px;
+  font-family: "Just Another Hand",cursive;
+}
+
+.v3-world-hero-greeting {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.v3-world-hero-copy {
+  font-size: 29px;
+  line-height: 1.03;
+}
+
+.v3-hero-alias {
+  font-size: 28px;
+  margin-bottom: 4px!important;
+}
+
+.v3-hero-headline {
+  font-size: 29px;
+  line-height: 1.08;
+  max-width: 480px;
+}
+
+.v3-hero-intro {
+  font-size: 23px;
+  margin-top: 4px!important;
+}
+
+.v3-world-contact {
+  display: flex;
+  gap: 7px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  font-family: Arial,sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.v3-world-contact .v3-social {
+  border: 1px solid transparent;
+  color: #fff;
+  padding: 7px 11px;
+  border-radius: 7px;
+  line-height: 1.3;
+}
+
+.v3-social span {
+  font-weight: 700;
+  font-family: Arial,sans-serif;
+}
+
+.v3-world-contact .v3-social--github {
+  background: #17202c;
+}
+
+.v3-world-contact .v3-social--linkedin {
+  background: #2563eb;
+}
+
+.v3-world-contact .v3-social--email {
+  background: #df292f;
+}
+
+.v3-world-education {
+  width: 422px;
+  font-size: 16px;
+}
+
+.v3-world-education h2 {
+  font-size: 31px;
+  margin-bottom: 10px;
+}
+
+.v3-world-education>p:not(.v3-world-eyebrow) {
+  color: var(--v3-world-muted);
+}
+
+.v3-world-education section {
+  border-top: 1px solid var(--v3-world-border);
+  margin-top: 14px;
+  padding-top: 11px;
+}
+
+.v3-world-education h3 {
+  font-size: 21px;
+  line-height: 1.15;
+  margin-bottom: 5px;
+}
+
+.v3-world-sign {
+  width: 125px;
+  color: #211b13;
+  text-align: center;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.v3-world-sign span {
+  display: block;
+}
+
+.v3-keycap-label {
+  font-family: "Just Another Hand",cursive;
+  font-size: 44px;
+  color: #222;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.v3-world-mouse-hint {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-family: "Just Another Hand",cursive;
+  font-size: 39px;
+  color: var(--v3-world-muted);
+}
+
+.v3-world-mouse-hint i {
+  display: block;
+  width: 27px;
+  height: 42px;
+  border: 1px solid var(--v3-world-ink);
+  border-radius: 15px 15px 0 0;
+  border-bottom: 0;
+  position: relative;
+}
+
+.v3-world-mouse-hint i::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  height: 9px;
+  border-left: 1px solid var(--v3-world-ink);
+}
+
+.v3-light-label {
+  width: 205px;
+  text-align: center;
+  font-size: 21px;
+}
+
+.v3-light-label span {
+  display: block;
+  margin-bottom: 9px;
+}
+
+.v3-light-label button {
+  font-size: 16px;
+}
+
+.v3-world-award-label {
+  width: 205px;
+  text-align: center;
+}
+
+.v3-world-award-label p {
+  font-family: "Just Another Hand",cursive;
+  font-size: 33px;
+  color: var(--v3-world-ink);
+  margin-bottom: 6px;
+}
+
+.v3-world-award-label h2 {
+  font-size: 19px;
+  line-height: 1.16;
+  font-weight: 400;
+}
+
+.v3-world-award-label span {
+  display: block;
+  color: var(--v3-world-muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.v3-proximity {
+  width: 168px;
+  text-align: center;
+}
+
+.v3-proximity button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 0;
+  padding: 10px 12px;
+  background: var(--v3-world-paper);
+  border: 2px solid var(--v3-world-ink);
+  box-shadow: 2px 2px 0 var(--v3-world-muted);
+}
+
+.v3-proximity kbd {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--v3-world-ink);
+  color: var(--v3-world-paper);
+  border-radius: 50%;
+  font-family: Arial,sans-serif;
+  font-size: 17px;
+}
+
+.v3-proximity strong {
+  font-size: 20px;
+}
+
+.v3-proximity span {
+  font-size: 14px;
+  color: var(--v3-world-muted);
+  line-height: 1.15;
+}
+
+.v3-world-project {
+  width: 450px;
+  font-size: 16px;
+}
+
+.v3-world-project h2 {
+  font-size: 31px;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.v3-world-project>p:not(.v3-world-eyebrow) {
+  color: var(--v3-world-muted);
+  max-width: 430px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.v3-world-project ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+
+.v3-world-project li {
+  background: var(--v3-world-chip);
+  border: 1px solid var(--v3-world-border);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.v3-world-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.v3-world-project-actions a,.v3-world-project-actions button {
+  font-size: 14px;
+  padding: 5px 8px;
+}
+
+.v3-world-project-media {
+  line-height: 0;
+}
+
+.v3-world-project.is-compact {
+  width: 400px;
+  font-size: 17px;
+}
+
+.v3-world-project.is-compact h2 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.v3-world-project.is-compact ul {
+  margin: 8px 0;
+}
+
+.v3-world-project.is-compact .v3-world-project-actions {
+  gap: 5px;
+}
+
+.v3-world-experience {
+  width: 426px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.v3-world-experience h2 {
+  font-size: 32px;
+  line-height: 1.1;
+  margin: 8px 0 12px;
+}
+
+.v3-experience-org {
+  font-size: 23px;
+}
+
+.v3-world-experience .v3-world-meta {
+  margin: 7px 0 16px;
+}
+
+.v3-world-experience button {
+  margin-top: 15px;
+  font-size: 17px;
+}
+
+.v3-touch-tutorial {
+  pointer-events: none;
+  position: absolute;
+  inset: 25% 0 26%;
+  z-index: 13;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--v3-ink);
+  font-size: 19px;
+  text-align: center;
+  background: linear-gradient(90deg,rgba(128,128,128,.12),transparent 25%,transparent 75%,rgba(128,128,128,.12));
+  animation: v3-hint-fade 5.2s both;
+}
+
+.v3-touch-tutorial span {
+  width: 28%;
+  line-height: 1.6;
+}
+
+@keyframes v3-hint-fade {
+  0%,85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.v3-loading-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: var(--v3-background);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.v3-loading-cat {
+  width: 40px;
+  height: 34px;
+  background: var(--v3-ink);
+  border-radius: 45% 45% 35% 35%;
+  position: relative;
+  margin-bottom: 18px;
+  animation: v3-loading-bob .7s ease-in-out infinite alternate;
+}
+
+.v3-loading-cat::before,.v3-loading-cat::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 17px;
+  height: 20px;
+  background: var(--v3-ink);
+  clip-path: polygon(0 0,100% 70%,0 100%);
+}
+
+.v3-loading-cat::before {
+  left: 0;
+}
+
+.v3-loading-cat::after {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+@keyframes v3-loading-bob {
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+.v3-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0,0,0,.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  backdrop-filter: blur(3px);
+}
+
+.v3-modal {
+  position: relative;
+  max-width: 920px;
+  width: 100%;
+  max-height: calc(100dvh - 64px);
+  overflow: auto;
+  background: var(--v3-background);
+  color: var(--v3-ink);
+  padding: 32px 38px;
+  border: 2px solid var(--v3-ink);
+  box-shadow: 5px 6px 0 rgba(128,128,128,.35);
+  border-radius: 2px 6px 3px 5px;
+  outline: none;
+  scrollbar-width: thin;
+}
+
+.v3-modal__close {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--v3-background);
+  color: var(--v3-ink);
+  border: 1px solid var(--v3-ink);
+  border-radius: 50%;
+  font-size: 26px!important;
+  line-height: 1;
+  margin: -16px -20px 5px 5px;
+}
+
+.v3-modal h2 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 8px 0;
+}
+
+.v3-modal__eyebrow {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin: 18px 0 5px;
+  color: var(--v3-muted);
+}
+
+.v3-modal__meta {
+  color: var(--v3-muted);
+  margin: 10px 0;
+  font-size: 17px;
+}
+
+.v3-modal__body,.v3-modal__list {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 18px 0;
+}
+
+.v3-modal__list {
+  padding-left: 22px;
+}
+
+.v3-modal__tags,.v3-modal__links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.v3-modal__tags span {
+  font-size: 14px;
+  border: 1px solid var(--v3-line);
+  border-radius: 5px;
+  padding: 4px 9px;
+}
+
+.v3-modal__links a {
+  color: var(--v3-background);
+  background: var(--v3-ink);
+  border: 1px solid var(--v3-ink);
+  padding: 8px 13px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.v3-exhibit-mark {
+  font-size: 52px;
+  line-height: 1.5;
+  color: var(--v3-muted);
+}
+
+.v3-fallback {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 45px max(24px,calc((100vw - 850px)/2)) 120px;
+  scroll-behavior: smooth;
+}
+
+.v3-fallback header,.v3-fallback section {
+  margin: 0 0 32px;
+  scroll-margin-top: 18px;
+}
+
+.v3-fallback h1 {
+  font-size: 52px;
+  margin: 12px 0;
+}
+
+.v3-fallback h2 {
+  font-size: 34px;
+}
+
+.v3-fallback p {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.v3-fallback section button,.v3-fallback__links a {
+  display: block;
+  margin: 12px 0;
+  padding: 12px 18px;
+  color: var(--v3-ink);
+  background: var(--v3-surface);
+  border: 1px solid var(--v3-line);
+  border-radius: 4px;
+  text-align: left;
+  text-decoration: none;
+  font-size: 19px;
+}
+
+.v3-fallback__links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.v3-fallback .v3-footer-nav {
+  position: fixed;
+  background: var(--v3-background);
+  border-radius: 12px;
+  padding: 3px 8px;
+}
+
+@media(max-width:700px) {
+  .v3-footer-nav__track {
+    grid-template-columns: repeat(3,105px);
+  }
+  .v3-footer-nav {
+    bottom: 10px;
+  }
+  .v3-footer-nav button {
+    font-size: 19px;
+  }
+  .v3-credits-button {
+    bottom: 62px;
+    right: 12px;
+    font-size: 10px!important;
+  }
+  .v3-modal-backdrop {
+    padding: 12px;
+  }
+  .v3-modal {
+    padding: 24px 20px;
+    max-height: calc(100dvh - 24px);
+  }
+  .v3-modal__close {
+    margin: -12px -8px 0 5px;
+  }
+  .v3-modal h2 {
+    font-size: 29px;
+  }
+  .v3-modal__body,.v3-modal__list {
+    font-size: 18px;
+  }
+}
+
+@media(max-height:500px) {
+  .v3-footer-nav {
+    bottom: 7px;
+  }
+  .v3-footer-nav button {
+    font-size: 17px;
+    padding-bottom: 12px;
+  }
+  .v3-credits-button {
+    bottom: 16px;
+  }
+  .v3-touch-tutorial {
+    font-size: 15px;
+  }
+  .v3-world-hero-copy {
+    font-size: 25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .v3-portfolio *,.v3-portfolio *::before,.v3-portfolio *::after {
+    animation: none!important;
+    transition: none!important;
+    scroll-behavior: auto!important;
+  }
+}
+
+.v3-proximity.is-compact {
+  width: 136px;
+}
+
+.v3-proximity.is-compact button {
+  flex-direction: row;
+  padding: 6px 12px;
+  gap: 9px;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--v3-world-muted);
+}
+
+.v3-proximity.is-compact kbd {
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+}
+
+.v3-proximity.is-compact strong {
+  font-size: 18px;
+}
+
+.v3-proximity.is-compact span {
+  display: none;
+}
+
+.v3-award-poster {
+  width: 355px;
+  padding: 7px 10px;
+}
+
+.v3-award-poster__body {
+  display: flex;
+  gap: 19px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.v3-award-poster__body>span {
+  font-family: "Just Another Hand",cursive;
+  font-size: 105px;
+  line-height: .95;
+  letter-spacing: -.03em;
+  color: #a68642;
+}
+
+.v3-award-poster__body sup {
+  font-size: 40px;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.v3-award-poster h2 {
+  font-size: 23px;
+  line-height: 1.15;
+  margin: 0 0 6px;
+}
+
+.v3-award-poster__body p {
+  color: var(--v3-world-muted);
+  font-size: 14px;
+}
+
+.v3-award-poster__caption {
+  border-top: 1px solid var(--v3-world-border);
+  padding-top: 10px;
+  font-size: 14px;
+  color: var(--v3-world-muted);
+}
+
+.v3-world-html h1,.v3-world-html h2,.v3-world-html h3,.v3-world-html p {
+  text-align: inherit;
+}
+
+/* Top Project Timeline with moving ink dot tracking the cat */
+.v3-project-timeline {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  width: min(680px, calc(100vw - 48px));
+  z-index: 16;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.v3-project-timeline.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.v3-project-timeline__track {
+  position: relative;
+  height: 54px;
+  margin: 0 32px;
+}
+
+.v3-project-timeline__line {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--v3-line);
+  border-radius: 2px;
+}
+
+.v3-project-timeline__dot {
+  position: absolute;
+  top: 11px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--v3-ink);
+  border: 2px solid var(--v3-background);
+  box-shadow: 0 0 0 1.5px var(--v3-ink);
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+  will-change: left;
+}
+
+.v3-project-timeline__stop {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  background: transparent;
+  border: none;
+  padding: 0 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  color: var(--v3-muted);
+  font-family: "Patrick Hand", "LXGW WenKai", cursive;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.v3-project-timeline__stop:hover,
+.v3-project-timeline__stop.is-current {
+  color: var(--v3-ink);
+}
+
+.v3-project-timeline__tick {
+  width: 7px;
+  height: 7px;
+  margin-top: 7.5px;
+  border-radius: 50%;
+  background: var(--v3-background);
+  border: 1.5px solid var(--v3-line);
+  transition: border-color 0.2s ease;
+}
+
+.v3-project-timeline__stop.is-current .v3-project-timeline__tick {
+  border-color: var(--v3-ink);
+}
+
+.v3-project-timeline__date {
+  font-size: 13px;
+  line-height: 1.1;
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+.v3-project-timeline__name {
+  font-size: 13.5px;
+  line-height: 1.15;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.v3-project-timeline__stop.is-current .v3-project-timeline__name {
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .v3-project-timeline {
+    top: 14px;
+    width: calc(100vw - 24px);
+  }
+  .v3-project-timeline__track {
+    margin: 0 22px;
+  }
+  .v3-project-timeline__name {
+    display: none;
+  }
+}

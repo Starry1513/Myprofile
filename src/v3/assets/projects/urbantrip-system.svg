@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-labelledby="title desc">
+  <title id="title">UrbanTrip system overview</title>
+  <desc id="desc">A four-stage architecture illustration: interpret requests, ground constraints, plan symbolically, and verify and refine the final itinerary.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b2b8b3" opacity=".28"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="m1 1 5 3-5 3" fill="none" stroke="#303632" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="1440" height="1000" fill="#f5f6f2"/>
+  <rect width="1440" height="1000" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#202722">
+    <text x="78" y="109" font-size="25" letter-spacing="5">URBANTRIP</text>
+    <rect x="1090" y="74" width="272" height="43" rx="21.5" fill="none" stroke="#8c948e"/>
+    <text x="1226" y="102" font-size="15" letter-spacing="2" text-anchor="middle">SYSTEM OVERVIEW</text>
+    <text x="76" y="200" font-size="59" font-weight="700" letter-spacing="-2">A journey, grounded in constraints.</text>
+    <text x="79" y="247" font-size="23" fill="#626c65">Language understanding meets deterministic travel planning.</text>
+  </g>
+  <g fill="none" stroke="#303632" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M361 542h34"/><path d="M691 542h34"/><path d="M1021 542h34"/>
+  </g>
+  <g fill="#fff" stroke="#a3aaa4" stroke-width="1.4">
+    <rect x="78" y="321" width="283" height="440" rx="18"/>
+    <rect x="408" y="321" width="283" height="440" rx="18"/>
+    <rect x="738" y="321" width="283" height="440" rx="18"/>
+    <rect x="1068" y="321" width="294" height="440" rx="18"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g fill="#69756d" font-size="16" letter-spacing="3"><text x="103" y="363">01 / INTERPRET</text><text x="433" y="363">02 / GROUND</text><text x="763" y="363">03 / PLAN</text><text x="1093" y="363">04 / REFINE</text></g>
+    <g fill="#202722" font-size="29" font-weight="700"><text x="103" y="418">Understand</text><text x="103" y="453">the request</text><text x="433" y="418">Stabilize</text><text x="433" y="453">constraints</text><text x="763" y="418">Build a</text><text x="763" y="453">feasible route</text><text x="1093" y="418">Verify</text><text x="1093" y="453">every change</text></g>
+    <g fill="#56645b" font-size="19"><text x="103" y="662">Natural language</text><text x="103" y="690">becomes structured</text><text x="103" y="718">requirements.</text><text x="433" y="662">Normalize, check,</text><text x="433" y="690">and connect constraints</text><text x="433" y="718">to real travel data.</text><text x="763" y="662">Search and schedule</text><text x="763" y="690">within geographic,</text><text x="763" y="718">time, and budget limits.</text><text x="1093" y="662">Check feasibility,</text><text x="1093" y="690">apply bounded repairs,</text><text x="1093" y="718">and refine the itinerary.</text></g>
+  </g>
+  <g fill="none" stroke="#34483b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M119 497h185a9 9 0 0 1 9 9v57a9 9 0 0 1-9 9H172l-28 20v-20h-25a9 9 0 0 1-9-9v-57a9 9 0 0 1 9-9Z" fill="#f0f4ef"/>
+    <path d="M130 519h158M130 541h99" opacity=".7"/>
+    <rect x="441" y="497" width="218" height="35" rx="7" fill="#f0f4ef"/><rect x="441" y="549" width="218" height="35" rx="7" fill="#f0f4ef"/>
+    <path d="m455 514 5 5 10-11M484 514h144m-173 53 5 5 10-11M484 567h144"/>
+    <path d="M784 568c15-59 52-86 86-46s74 77 115-15" stroke-dasharray="5 7"/>
+    <circle cx="784" cy="568" r="9" fill="#34483b"/><circle cx="869" cy="523" r="9" fill="#fff"/><circle cx="934" cy="556" r="9" fill="#fff"/><circle cx="985" cy="507" r="9" fill="#34483b"/>
+    <path d="m1188 490 38 15v35c0 32-38 52-38 52s-38-20-38-52v-35Z" fill="#edf3ec"/><path d="m1168 536 14 14 27-31" stroke-width="4"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#425448">
+    <rect x="78" y="816" width="1284" height="67" rx="13" fill="#e7ece4"/>
+    <circle cx="108" cy="850" r="4"/><text x="124" y="856">Time windows</text>
+    <circle cx="438" cy="850" r="4"/><text x="454" y="856">Budget bounds</text>
+    <circle cx="768" cy="850" r="4"/><text x="784" y="856">Transit connections</text>
+    <circle cx="1098" cy="850" r="4"/><text x="1114" y="856">Verified refinements</text>
+    <text x="79" y="951" font-size="16" fill="#717970">Architecture illustration · based on the project's technical report</text>
+    <path d="M1286 943h76" stroke="#34483b" stroke-width="2"/>
+  </g>
+</svg>

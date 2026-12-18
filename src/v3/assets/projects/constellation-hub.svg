@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 625" fill="none">
+  <rect width="900" height="625" fill="#f7f7f4"/>
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#e4e4de" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="625" fill="url(#grid)"/>
+  <!-- Top Header -->
+  <rect x="44" y="34" width="812" height="64" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.5"/>
+  <circle cx="78" cy="66" r="14" fill="#1a1a1a"/>
+  <path d="M78 57 L80.5 63.5 L87 66 L80.5 68.5 L78 75 L75.5 68.5 L69 66 L75.5 63.5 Z" fill="#ffffff"/>
+  <text x="106" y="72" font-family="sans-serif" font-size="22" font-weight="700" fill="#1a1a1a">Starry Hub · 群星跨设备共享中台</text>
+  <rect x="655" y="50" width="180" height="32" rx="16" fill="#eef6ee" stroke="#2d7a3e" stroke-width="1.5"/>
+  <circle cx="675" cy="66" r="5" fill="#2d7a3e"/>
+  <text x="690" y="71" font-family="sans-serif" font-size="14" font-weight="600" fill="#2d7a3e">LAN / Tailscale 在线</text>
+
+  <!-- Center Node.js Hub (widened so Chinese text fits cleanly inside) -->
+  <rect x="310" y="214" width="280" height="156" rx="16" fill="#1a1a1a"/>
+  <text x="450" y="256" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#c0bdb8">ZERO-DEPENDENCY HUB</text>
+  <text x="450" y="292" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#ffffff">Node.js 零依赖中台</text>
+  <text x="450" y="324" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#d4d4ce">防环回剪贴板 · 通知代回 · 文件互传</text>
+  <text x="450" y="348" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#a68642">TLS · FTP · DLNA · WebSocket</text>
+
+  <!-- Connector lines -->
+  <path d="M260 205 L310 258" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M260 405 L310 338" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M640 205 L590 258" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M640 405 L590 338" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 5"/>
+
+  <!-- Windows Card -->
+  <rect x="44" y="138" width="216" height="122" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="64" y="170" font-family="sans-serif" font-size="17" font-weight="700" fill="#1a1a1a">Windows 桌面端</text>
+  <text x="64" y="198" font-family="sans-serif" font-size="13" fill="#555">• 微信/小红书/抖音通知代回</text>
+  <text x="64" y="220" font-family="sans-serif" font-size="13" fill="#555">• 短信验证码自动提取复制</text>
+  <text x="64" y="242" font-family="sans-serif" font-size="13" fill="#555">• scrcpy 低延迟投屏</text>
+
+  <!-- macOS Card -->
+  <rect x="44" y="352" width="216" height="122" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="64" y="384" font-family="sans-serif" font-size="17" font-weight="700" fill="#1a1a1a">macOS 菜单栏 App</text>
+  <text x="64" y="412" font-family="sans-serif" font-size="13" fill="#555">• Swift 原生轻量常驻</text>
+  <text x="64" y="434" font-family="sans-serif" font-size="13" fill="#555">• 跨设备防环回共享剪贴板</text>
+  <text x="64" y="456" font-family="sans-serif" font-size="13" fill="#555">• 自定义路径全端文件互传</text>
+
+  <!-- Android Card -->
+  <rect x="640" y="138" width="216" height="122" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="660" y="170" font-family="sans-serif" font-size="17" font-weight="700" fill="#1a1a1a">Android 自研客户端</text>
+  <text x="660" y="198" font-family="sans-serif" font-size="13" fill="#555">• Java 零 Gradle 构建</text>
+  <text x="660" y="220" font-family="sans-serif" font-size="13" fill="#555">• 双端无障碍免 Root 自愈</text>
+  <text x="660" y="242" font-family="sans-serif" font-size="13" fill="#555">• 手机 &amp; 平板无缝同步</text>
+
+  <!-- Music & Plugins Card -->
+  <rect x="640" y="352" width="216" height="122" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="660" y="384" font-family="sans-serif" font-size="17" font-weight="700" fill="#1a1a1a">插件生态 · 群星音乐</text>
+  <text x="660" y="412" font-family="sans-serif" font-size="13" fill="#555">• DLNA 同 Wi-Fi 遥控播放</text>
+  <text x="660" y="434" font-family="sans-serif" font-size="13" fill="#555">• 同步歌词 &amp; FTP 无线传歌</text>
+  <text x="660" y="456" font-family="sans-serif" font-size="13" fill="#555">• 跨端学习计时协同</text>
+
+  <!-- Bottom Metrics Bar -->
+  <rect x="44" y="514" width="812" height="72" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="145" y="544" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#1a1a1a">0 依赖</text>
+  <text x="145" y="568" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#666">纯原生 Node.js 中台</text>
+  <line x1="250" y1="528" x2="250" y2="572" stroke="#ddd" stroke-width="1.5"/>
+  <text x="355" y="544" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#1a1a1a">4 端互联</text>
+  <text x="355" y="568" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#666">Win · Mac · 手机 · 平板</text>
+  <line x1="460" y1="528" x2="460" y2="572" stroke="#ddd" stroke-width="1.5"/>
+  <text x="565" y="544" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#1a1a1a">14 项 MCP</text>
+  <text x="565" y="568" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#666">AI 原生控端工具</text>
+  <line x1="670" y1="528" x2="670" y2="572" stroke="#ddd" stroke-width="1.5"/>
+  <text x="760" y="544" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#a68642">3 级降级</text>
+  <text x="760" y="568" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#666">TLS → Socket → ADB</text>
+</svg>
