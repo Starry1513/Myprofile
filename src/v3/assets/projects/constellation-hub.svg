@@ -51,10 +51,10 @@
 
   <!-- Music & Plugins Card -->
   <rect x="640" y="352" width="216" height="122" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
-  <text x="660" y="384" font-family="sans-serif" font-size="17" font-weight="700" fill="#1a1a1a">插件生态 · 群星音乐</text>
-  <text x="660" y="412" font-family="sans-serif" font-size="13" fill="#555">• DLNA 同 Wi-Fi 遥控播放</text>
-  <text x="660" y="434" font-family="sans-serif" font-size="13" fill="#555">• 同步歌词 &amp; FTP 无线传歌</text>
-  <text x="660" y="456" font-family="sans-serif" font-size="13" fill="#555">• 跨端学习计时协同</text>
+  <text x="660" y="384" font-family="sans-serif" font-size="17" font-weight="700" fill="#1a1a1a">插件生态 · 音乐与时间统计</text>
+  <text x="660" y="410" font-family="sans-serif" font-size="12.5" fill="#555">• 群星音乐：DLNA / 歌词 / FTP</text>
+  <text x="660" y="432" font-family="sans-serif" font-size="12.5" fill="#555">• 学习/摸鱼统计：B站按UP主分类</text>
+  <text x="660" y="454" font-family="sans-serif" font-size="12.5" fill="#555">• 离座久返弹窗自由回溯归类</text>
 
   <!-- Bottom Metrics Bar -->
   <rect x="44" y="514" width="812" height="72" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>

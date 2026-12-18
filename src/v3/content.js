@@ -276,7 +276,7 @@ export const projects = [
     details: [
       "跨系统无缝共享：零第三方依赖 Node.js 中台 + Swift 原生菜单栏 App + 自研 Android 客户端（零 Gradle 构建），实现防环回共享剪贴板、共享通知与电脑代回（分辨微信/小红书/抖音私信）、短信验证码自动提取复制、全端文件互传（自定义保存路径）。",
       "AI MCP 控端能力：内置 14 项原生 MCP 工具（Streamable HTTP & Stdio 桥接），让 AI 经三级自动降级通路（星链 TLS 免 ADB → UID 鉴权套接字 → ADB）直接读写手机控件树与输入中文，具备双端无障碍免 Root 自愈。",
-      "插件化功能生态：扩展群星音乐（同 Wi-Fi 下 DLNA 遥控播放器、同步歌词与 FTP 无线传歌）、跨端学习计时与 scrcpy 投屏，并搭建部署于 GitHub Pages 的三端 1:1 交互演示页。",
+      "插件化功能生态：扩展群星音乐（同 Wi-Fi 下 DLNA 遥控播放器、同步歌词与 FTP 无线传歌）、智能学习/摸鱼时间统计（基于浏览器标题自动识别每日学习与摸鱼时长，刷 B 站时细粒度按 UP 主区分学习/娱乐归属，离座久返后自动弹窗回溯自由标记去别处学习、摸鱼或吃饭等活动）与 scrcpy 投屏，并搭建部署于 GitHub Pages 的三端 1:1 交互演示页。",
     ],
     tags: ["Node.js (零依赖)", "Java (Android)", "Swift (macOS)", "TLS / FTP / DLNA", "MCP"],
     art: "constellation",
