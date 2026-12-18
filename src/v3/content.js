@@ -3,12 +3,12 @@ import { AWARD_MEDIA, PROJECT_MEDIA } from "./projectMediaData.js";
 /**
  * Content for the Day & Night portfolio world (蒋昱 / Yu Jiang).
  *
- * This module intentionally contains no React or Three.js imports so the
- * canvas experience and the accessible DOM fallback always share one source
- * of truth.
+ * All Awards (including CMU Robotics Feiyue) and Projects are ordered
+ * strictly chronologically from left to right (2018.04 -> 2026.09)
+ * along one unified interactive timeline.
  */
 
-export const SECTION_ORDER = ["home", "awards", "projects", "experience"];
+export const SECTION_ORDER = ["home", "awards", "projects"];
 
 export const palettes = {
   day: {
@@ -46,25 +46,17 @@ export const sections = [
     id: "awards",
     label: "Awards",
     hash: "#awards",
-    anchor: 44,
+    anchor: 46,
     eyebrow: "Gallery / 02",
-    description: "按时间顺序排列的竞赛获奖与荣誉。",
+    description: "按时间顺序排列的竞赛获奖、CMU 机器人项目与荣誉证书。",
   },
   {
     id: "projects",
     label: "Projects",
     hash: "#projects",
-    anchor: 72,
+    anchor: 84,
     eyebrow: "Gallery / 03",
     description: "按时间轴展示的 4 个核心工程项目。",
-  },
-  {
-    id: "experience",
-    label: "Experience",
-    hash: "#experience",
-    anchor: 168,
-    eyebrow: "Gallery / 04",
-    description: "企业协作开发、竞赛带队与学术训练经历。",
   },
 ];
 
@@ -119,58 +111,46 @@ export const profile = {
   ],
 };
 
-// Awards sorted chronologically (newest -> oldest)
+// Awards & Honors sorted strictly chronologically (2018.04 -> 2025.02)
 export const awards = [
   {
-    id: "unsw-distinction",
-    placement: "Distinction",
-    title: "UNSW 计算机科学优异成绩",
-    organization: "University of New South Wales · WAM 80 / 100",
-    date: "2025 – 2027",
+    id: "ftc-2018",
+    timelineDate: "2018.04",
+    timelineLabel: "FTC 机器人",
+    placement: "亚军联盟 / 二等奖",
+    title: "2018 FIRST® 科技挑战赛 (FTC) 深圳 & 广州赛",
+    organization: "中国 FIRST 机器人竞赛协会 · FIRST RELIC RECOVERY",
+    date: "2018.04",
     detail:
-      "就读于新南威尔士大学（UNSW）计算机科学学士（Bachelor of Computer Science），加权平均分（WAM）80 / 100，获 Distinction（优异成绩）。",
-    exhibit: "laurel",
-  },
-  {
-    id: "buildathon-3rd",
-    placement: "3rd Place",
-    posterRank: "3",
-    posterSup: "rd",
-    posterCaption: "UNSW Buildathon 竞赛第三名 · 太阳能自主水质监测三体船（数据与通信负责人）。",
-    title: "UNSW Buildathon 竞赛第三名",
-    organization: "UNSW Sydney · 自主水质监测三体船",
-    date: "2025.02",
-    detail:
-      "在 UNSW Buildathon 竞赛中担任数据与通信负责人，打造太阳能驱动水质监测三体船，负责船载 Arduino 传感器数据采集、约 10 米双端蓝牙稳定通信链路及岸端流式可视化与持久化存储，斩获竞赛第三名。",
+      "参与 2018 FIRST® Tech Challenge (FTC) 机器人竞赛，连续斩获深圳选拔赛亚军联盟（2018.04.22）及广州站选拔赛二等奖（2018.04.28）。",
+    details: [
+      "2018 FIRST® 科技挑战赛深圳选拔赛 · 亚军联盟（中国 FIRST 机器人竞赛协会，2018.04.22）。",
+      "2018 FIRST® 科技挑战赛广州站选拔赛 · 二等奖（中国 FIRST 机器人竞赛协会，2018.04.28）。",
+    ],
+    media: AWARD_MEDIA["ftc-2018"],
     exhibit: "route-map",
   },
   {
-    id: "shenzhen-tech-youth",
-    placement: "科技少年",
-    title: "深圳市“特区模范少年”之“科技少年”",
-    organization: "深圳市教育局 · 2021–2022 学年度",
-    date: "2022.12",
+    id: "cmu-robotics-2018",
+    timelineDate: "2018.07",
+    timelineLabel: "CMU 机器人",
+    placement: "CMU",
+    title: "Carnegie Mellon University · Robotics Feiyue",
+    organization: "CMU Field Robotics Center · FIRST® Robotics Summer Boot Camp",
+    date: "2018.07 – 2018.08",
     detail:
-      "因在探寻科技发展、积极自主创新方面取得优异成绩，获深圳市教育局授予 2021–2022 学年度深圳市中等学校“特区模范少年”之“科技少年”荣誉称号。",
-    media: AWARD_MEDIA["shenzhen-tech-youth"],
-    exhibit: "signal-stack",
-  },
-  {
-    id: "immc-2nd",
-    placement: "2nd Prize",
-    posterRank: "2",
-    posterSup: "nd",
-    posterCaption: "第八届国际数学建模挑战赛国际赛（中华区）二等奖（Honorable Mention）。",
-    title: "国际数学建模挑战赛 (IMMC) 二等奖",
-    organization: "IMMC 中华区国际赛 · Honorable Mention",
-    date: "2022",
-    detail:
-      "获第八届国际数学建模挑战赛国际赛（中华区 / The 8th Annual International Mathematical Modeling Challenge, Greater China）二等奖（Honorable Mention），由中华国际数学建模挑战赛委员会与儒莲教科文机构颁发。",
-    media: AWARD_MEDIA["immc-2nd"],
-    exhibit: "trading-board",
+      "完成卡内基梅隆大学 Robotics Feiyue FIRST® 机器人竞赛夏令营全部课程并获结业证书，系统完成竞赛机器人的机械结构设计、电子电路装配与编程控制。",
+    details: [
+      "由卡内基梅隆大学 Field Robotics Center（George Kantor 教授任项目主任，Thomas Pope 任指导教师）联合举办。",
+      "系统完成竞赛机器人的机械设计（mechanical design）、电子装配（electronics assembly）与机器人编程控制（programming control）。",
+    ],
+    media: AWARD_MEDIA["cmu-robotics-2018"],
+    exhibit: "laurel",
   },
   {
     id: "robotics-sz-gd-2019",
+    timelineDate: "2019.05",
+    timelineLabel: "机器人创意赛",
     placement: "1st / 3rd",
     title: "深圳一等奖 & 广东省三等奖（机器人创意赛）",
     organization: "作品：自动切菜机器人 · 深圳市教育局 / 广东省青少年科技中心",
@@ -185,18 +165,47 @@ export const awards = [
     exhibit: "code-grid",
   },
   {
-    id: "ftc-2018",
-    placement: "亚军联盟 / 二等奖",
-    title: "2018 FIRST® 科技挑战赛 (FTC) 深圳 & 广州赛",
-    organization: "中国 FIRST 机器人竞赛协会 · FIRST RELIC RECOVERY",
-    date: "2018.04",
+    id: "immc-2nd",
+    timelineDate: "2022",
+    timelineLabel: "IMMC 数模",
+    placement: "2nd Prize",
+    posterRank: "2",
+    posterSup: "nd",
+    posterCaption: "第八届国际数学建模挑战赛国际赛（中华区）二等奖（Honorable Mention）。",
+    title: "国际数学建模挑战赛 (IMMC) 二等奖",
+    organization: "IMMC 中华区国际赛 · Honorable Mention",
+    date: "2022",
     detail:
-      "参与 2018 FIRST® Tech Challenge (FTC) 机器人竞赛，连续斩获深圳选拔赛亚军联盟（2018.04.22）及广州站选拔赛二等奖（2018.04.28）。",
-    details: [
-      "2018 FIRST® 科技挑战赛深圳选拔赛 · 亚军联盟（中国 FIRST 机器人竞赛协会，2018.04.22）。",
-      "2018 FIRST® 科技挑战赛广州站选拔赛 · 二等奖（中国 FIRST 机器人竞赛协会，2018.04.28）。",
-    ],
-    media: AWARD_MEDIA["ftc-2018"],
+      "获第八届国际数学建模挑战赛国际赛（中华区 / The 8th Annual International Mathematical Modeling Challenge, Greater China）二等奖（Honorable Mention），由中华国际数学建模挑战赛委员会与儒莲教科文机构颁发。",
+    media: AWARD_MEDIA["immc-2nd"],
+    exhibit: "trading-board",
+  },
+  {
+    id: "shenzhen-tech-youth",
+    timelineDate: "2022.12",
+    timelineLabel: "科技少年",
+    placement: "科技少年",
+    title: "深圳市“特区模范少年”之“科技少年”",
+    organization: "深圳市教育局 · 2021–2022 学年度",
+    date: "2022.12",
+    detail:
+      "因在探寻科技发展、积极自主创新方面取得优异成绩，获深圳市教育局授予 2021–2022 学年度深圳市中等学校“特区模范少年”之“科技少年”荣誉称号。",
+    media: AWARD_MEDIA["shenzhen-tech-youth"],
+    exhibit: "signal-stack",
+  },
+  {
+    id: "buildathon-3rd",
+    timelineDate: "2025.02",
+    timelineLabel: "Buildathon",
+    placement: "3rd Place",
+    posterRank: "3",
+    posterSup: "rd",
+    posterCaption: "UNSW Buildathon 竞赛第三名 · 太阳能自主水质监测三体船（数据与通信负责人）。",
+    title: "UNSW Buildathon 竞赛第三名",
+    organization: "UNSW Sydney · 自主水质监测三体船",
+    date: "2025.02",
+    detail:
+      "在 UNSW Buildathon 竞赛中担任数据与通信负责人，打造太阳能驱动水质监测三体船，负责船载 Arduino 传感器数据采集、约 10 米双端蓝牙稳定通信链路及岸端流式可视化与持久化存储，斩获竞赛第三名。",
     exhibit: "route-map",
   },
 ];
@@ -206,7 +215,7 @@ export const projects = [
   {
     id: "water-trimaran",
     timelineDate: "2025.02",
-    timelineLabel: "水质监测三体船",
+    timelineLabel: "三体船",
     eyebrow: "团队项目 · Buildathon 第三名 · 2025.02",
     title: "自主水质监测三体船",
     summary:
@@ -257,7 +266,7 @@ export const projects = [
   {
     id: "constellation",
     timelineDate: "2026.08",
-    timelineLabel: "群星 Constellation",
+    timelineLabel: "群星",
     eyebrow: "个人项目 · 2026.08 – 至今",
     title: "群星 Constellation (Starry Hub)",
     summary:
@@ -288,7 +297,7 @@ export const projects = [
   {
     id: "atlassian-jira",
     timelineDate: "2026.09",
-    timelineLabel: "UNSW × Atlassian",
+    timelineLabel: "Atlassian",
     eyebrow: "团队项目 · 2026.09 – 2026.11",
     title: "UNSW × Atlassian Jira 标签组件",
     summary:
@@ -308,51 +317,7 @@ export const projects = [
   },
 ];
 
-// Experiences sorted chronologically (newest -> oldest)
-export const experiences = [
-  {
-    id: "unsw-atlassian",
-    title: "UNSW × Atlassian 联合开发",
-    organization: "Jira 仪表盘标签组件 · 前端开发",
-    location: "Sydney, Australia",
-    date: "2026.09 – 2026.11",
-    summary: "与 Atlassian 工程师协作交付 Jira Forge 标签组件，实现自然语言转 JQL 原型与 98.8% CI 测试覆盖率。",
-    details: [
-      "共同开发 Jira 仪表盘标签组件，支持项目标签实时筛选并集成 Atlassian 内置 AI 生成精准摘要。",
-      "实现自然语言转 JQL 查询原型，在执行前完成合法性校验。",
-      "端到端负责等于 / 包含 / 不包含筛选器与临时视图态设计，避免访客筛选污染共享配置。",
-      "编写单元测试与 Playwright E2E 测试接入 GitLab CI，代码行覆盖率达 98.8%。",
-    ],
-    exhibit: "order-book",
-  },
-  {
-    id: "unsw-cs",
-    title: "University of New South Wales",
-    organization: "计算机科学学士（Bachelor of Computer Science）",
-    location: "Sydney, Australia",
-    date: "2025 – 2027",
-    summary: "加权平均分（WAM）80 / 100 · Distinction（优异成绩）。",
-    details: [
-      "独立打造群星 Constellation 跨端共享中台（含 14 项 AI MCP 工具）与 AirBrB AI 全栈短租平台。",
-      "熟练掌握 C/C++、Java、Python、TypeScript、Swift、React、Node.js、PostgreSQL 与 Playwright/Cypress 自动化测试。",
-    ],
-    exhibit: "chalkboard",
-  },
-  {
-    id: "cmu-robotics-2018",
-    title: "Carnegie Mellon University · Robotics Feiyue",
-    organization: "CMU Field Robotics Center · FIRST® Robotics Summer Boot Camp",
-    location: "Carnegie Mellon University Program",
-    date: "2018.07 – 2018.08",
-    summary: "完成卡内基梅隆大学 Robotics Feiyue FIRST® 机器人竞赛夏令营全部课程并获结业证书。",
-    details: [
-      "由卡内基梅隆大学 Field Robotics Center（George Kantor 教授任项目主任，Thomas Pope 任指导教师）联合举办。",
-      "系统完成竞赛机器人的机械结构设计（mechanical design）、电子电路装配（electronics assembly）与机器人编程控制（programming control）。",
-    ],
-    media: AWARD_MEDIA["cmu-robotics-2018"],
-    exhibit: "alpine-window",
-  },
-];
+export const experiences = [];
 
 export const content = {
   sectionOrder: SECTION_ORDER,

@@ -1,4 +1,4 @@
-export const TRACK_LENGTH = 288;
+export const TRACK_LENGTH = 192;
 export const TILE_WIDTH = 12;
 export const SLOT_WRAP_BUFFER = 12;
 
@@ -20,30 +20,29 @@ export const ARRIVAL_THRESHOLD = 0.3;
 
 // Sorted by rangeStart. The final Home range wraps across the end of the track.
 export const WORLD_SECTIONS = [
-  { id: "awards", anchor: 44, rangeStart: 32 },
-  { id: "projects", anchor: 72, rangeStart: 60 },
-  { id: "experience", anchor: 168, rangeStart: 156 },
-  { id: "home", anchor: 0, rangeStart: 258 },
+  { id: "awards", anchor: 46, rangeStart: 32 },
+  { id: "projects", anchor: 84, rangeStart: 70 },
+  { id: "home", anchor: 0, rangeStart: 174 },
 ];
 
 // Every exhibit owns its own circular slot. Sections are navigation ranges only.
 export const EXHIBIT_LAYOUT = {
   home: {
     title: 0,
-    education: 21,
+    education: 20,
     lighting: 24,
   },
   awards: {
-    sign: 31,
-    items: [34, 38, 42, 46, 50, 54],
+    sign: 32,
+    items: [36, 41, 46, 51, 56, 61],
   },
   projects: {
-    sign: 62,
-    items: [72, 96, 120, 144],
+    sign: 72,
+    items: [84, 108, 132, 156],
   },
   experience: {
-    sign: 158,
-    items: [168, 192, 216],
+    sign: 168,
+    items: [],
   },
 };
 

@@ -24,7 +24,7 @@ const getSectionFromHash = () => {
   if (typeof window === "undefined") return "home";
 
   const hashId = window.location.hash.replace(/^#/, "");
-  const pathId = window.location.pathname.match(/\/v3\/(home|awards|projects|experience)\/?$/)?.[1];
+  const pathId = window.location.pathname.match(/\/v3\/(home|awards|projects)\/?$/)?.[1];
   const requestedId = hashId || pathId;
 
   return sections.find((section) => section.id === requestedId || section.hash === `#${requestedId}`)?.id ?? "home";
@@ -60,9 +60,9 @@ const updateHash = (sectionId) => {
   const section = SECTION_BY_ID[sectionId];
   if (!section || typeof window === "undefined") return;
 
-  if (window.location.hash !== section.hash || /\/v3\/(home|awards|projects|experience)\/?$/.test(window.location.pathname)) {
+  if (window.location.hash !== section.hash || /\/v3\/(home|awards|projects)\/?$/.test(window.location.pathname)) {
     const basePath = window.location.pathname
-      .replace(/\/(home|awards|projects|experience)\/?$/, "")
+      .replace(/\/(home|awards|projects)\/?$/, "")
       .replace(/\/$/, "") || "/v3";
     window.history.replaceState(null, "", `${basePath}${window.location.search}${section.hash}`);
   }
@@ -171,11 +171,41 @@ function ExhibitMark({ kind }) {
   return <div aria-hidden="true" className="v3-exhibit-mark">{glyphs[kind] ?? "•"}</div>;
 }
 
-function ProjectTimeline({ active, dotRef, activeProjectIndex, onSelectProject }) {
-  const positions = EXHIBIT_LAYOUT.projects.items;
-  const minX = positions[0];
-  const maxX = positions[positions.length - 1];
-  const span = Math.max(1, maxX - minX);
+const TIMELINE_STOPS = [
+  ...awards.map((item, index) => ({
+    id: item.id,
+    sectionId: "awards",
+    x: EXHIBIT_LAYOUT.awards.items[index],
+    date: item.timelineDate ?? item.date,
+    label: item.timelineLabel ?? item.title,
+  })),
+  ...projects.map((item, index) => ({
+    id: item.id,
+    sectionId: "projects",
+    x: EXHIBIT_LAYOUT.projects.items[index],
+    date: item.timelineDate ?? "",
+    label: item.timelineLabel ?? item.title,
+  })),
+];
+
+function computeTimelinePercent(wrappedX) {
+  const n = TIMELINE_STOPS.length;
+  if (n <= 1) return 0;
+  if (wrappedX <= TIMELINE_STOPS[0].x) return 0;
+  if (wrappedX >= TIMELINE_STOPS[n - 1].x) return 100;
+  for (let i = 0; i < n - 1; i += 1) {
+    const a = TIMELINE_STOPS[i].x;
+    const b = TIMELINE_STOPS[i + 1].x;
+    if (wrappedX >= a && wrappedX <= b) {
+      const t = (wrappedX - a) / Math.max(0.001, b - a);
+      return ((i + t) / (n - 1)) * 100;
+    }
+  }
+  return 0;
+}
+
+function ProjectTimeline({ active, dotRef, activeStopIndex, onSelectStop }) {
+  const n = TIMELINE_STOPS.length;
 
   return (
     <div
@@ -191,21 +221,21 @@ function ProjectTimeline({ active, dotRef, activeProjectIndex, onSelectProject }
           ref={dotRef}
           style={{ left: "0%" }}
         />
-        {projects.map((project, index) => {
-          const pct = ((positions[index] - minX) / span) * 100;
-          const isCurrent = index === activeProjectIndex;
+        {TIMELINE_STOPS.map((stop, index) => {
+          const pct = (index / Math.max(1, n - 1)) * 100;
+          const isCurrent = index === activeStopIndex;
           return (
             <button
-              key={project.id}
+              key={stop.id}
               type="button"
               className={`v3-project-timeline__stop ${isCurrent ? "is-current" : ""}`}
               style={{ left: `${pct}%` }}
-              onClick={() => onSelectProject(positions[index])}
+              onClick={() => onSelectStop(stop.sectionId, stop.x)}
               tabIndex={active ? 0 : -1}
             >
               <span className="v3-project-timeline__tick" aria-hidden="true" />
-              <span className="v3-project-timeline__date">{project.timelineDate}</span>
-              <span className="v3-project-timeline__name">{project.timelineLabel}</span>
+              <span className="v3-project-timeline__date">{stop.date}</span>
+              <span className="v3-project-timeline__name">{stop.label}</span>
             </button>
           );
         })}
@@ -381,18 +411,14 @@ export default function DayNightPortfolio() {
   }, [commitSection, fallback]);
 
   const handlePlayerXChange = useCallback((wrappedX) => {
-    const positions = EXHIBIT_LAYOUT.projects.items;
-    const minX = positions[0];
-    const maxX = positions[positions.length - 1];
-    const clamped = Math.max(minX, Math.min(maxX, wrappedX));
-    const pct = ((clamped - minX) / Math.max(1, maxX - minX)) * 100;
+    const pct = computeTimelinePercent(wrappedX);
     if (timelineDotRef.current) {
       timelineDotRef.current.style.left = `${pct}%`;
     }
     let nearest = 0;
     let bestDist = Infinity;
-    for (let i = 0; i < positions.length; i += 1) {
-      const d = Math.abs(wrappedX - positions[i]);
+    for (let i = 0; i < TIMELINE_STOPS.length; i += 1) {
+      const d = Math.abs(wrappedX - TIMELINE_STOPS[i].x);
       if (d < bestDist) {
         bestDist = d;
         nearest = i;
@@ -538,10 +564,10 @@ export default function DayNightPortfolio() {
         {!fallback ? (
           <>
             <ProjectTimeline
-              active={activeSection === "projects"}
-              activeProjectIndex={activeProjectIndex}
+              active={activeSection === "awards" || activeSection === "projects"}
+              activeStopIndex={activeProjectIndex}
               dotRef={timelineDotRef}
-              onSelectProject={(x) => requestNavigation("projects", 0, x)}
+              onSelectStop={(sec, x) => requestNavigation(sec, 0, x)}
             />
             {showTouchHint && !isLoading ? <div className="v3-touch-tutorial" aria-label="Movement tutorial"><span>←<br/>Hold to walk</span><span>↔<br/>Swipe to explore</span><span>→<br/>Hold to walk</span></div> : null}
             <FooterNav activeSection={activeSection} onNavigate={requestNavigation} />
