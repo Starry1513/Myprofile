@@ -191,11 +191,19 @@ export const PROJECT_MEDIA = {
   "water-trimaran": [
     {
       src: asset("buildathon-trimaran.svg"),
-      alt: "自主水质监测三体船（Buildathon 竞赛第三名）：船端太阳能 Arduino 传感器经 10 米蓝牙链路回传至岸端实时可视化。",
+      alt: "自主水质监测三体船（UNSW Buildathon 第三名）：船端太阳能 Arduino 传感器经 10 米蓝牙链路回传至岸端实时可视化。",
       type: "image",
       width: 1440,
       height: 1000,
-      caption: "Buildathon 第三名 · 双 Arduino 10 米蓝牙稳定链路与岸端流式可视化",
+      caption: "UNSW Buildathon 第三名 · 双 Arduino 10 米蓝牙稳定链路与岸端流式可视化",
+    },
+    {
+      src: asset("buildathon-3rd-email.jpg"),
+      alt: "UNSW Mechatronics Society Buildathon 竞赛第三名获奖通知邮件截图（2024 年 10 月 28 日，Team 14）",
+      type: "image",
+      width: 1144,
+      height: 1986,
+      caption: "2024.10.28 · UNSW Mechatronics Society Buildathon 第三名获奖通知邮件（Team 14）",
     },
   ],
 };
@@ -250,11 +258,19 @@ export const PROJECT_MEDIA_EN = {
   "water-trimaran": [
     {
       src: asset("buildathon-trimaran-en.svg"),
-      alt: "Autonomous Water-Quality Trimaran (Buildathon 3rd Place): solar-powered onboard Arduino sensors streaming over a 10m Bluetooth link to a shore dashboard.",
+      alt: "Autonomous Water-Quality Trimaran (UNSW Buildathon 3rd Place): solar-powered onboard Arduino sensors streaming over a 10m Bluetooth link to a shore dashboard.",
       type: "image",
       width: 1440,
       height: 1000,
-      caption: "Buildathon 3rd Place · dual-Arduino 10 m Bluetooth telemetry & real-time shore visualization",
+      caption: "UNSW Buildathon 3rd Place · dual-Arduino 10 m Bluetooth telemetry & real-time shore visualization",
+    },
+    {
+      src: asset("buildathon-3rd-email.jpg"),
+      alt: "UNSW Mechatronics Society Buildathon 3rd Place award notification email (28 Oct 2024, Team 14)",
+      type: "image",
+      width: 1144,
+      height: 1986,
+      caption: "2024.10.28 · UNSW Mechatronics Society Buildathon 3rd Place Award Email (Team 14)",
     },
   ],
 };

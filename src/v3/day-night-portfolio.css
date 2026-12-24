@@ -302,13 +302,14 @@ body.v3-page #root {
 }
 
 .v3-world-education {
-  width: 422px;
-  font-size: 16px;
+  width: 460px;
+  font-size: 15.5px;
+  line-height: 1.28;
 }
 
 .v3-world-education h2 {
-  font-size: 31px;
-  margin-bottom: 10px;
+  font-size: 30px;
+  margin-bottom: 8px;
 }
 
 .v3-world-education>p:not(.v3-world-eyebrow) {
@@ -317,14 +318,14 @@ body.v3-page #root {
 
 .v3-world-education section {
   border-top: 1px solid var(--v3-world-border);
-  margin-top: 14px;
-  padding-top: 11px;
+  margin-top: 12px;
+  padding-top: 10px;
 }
 
 .v3-world-education h3 {
-  font-size: 21px;
+  font-size: 20px;
   line-height: 1.15;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .v3-world-sign {

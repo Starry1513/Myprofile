@@ -76,7 +76,7 @@ function Education({
   const {
     size
   } = useThree();
-  return <Frame scale={size.width < 700 ? 0.72 : 1} activeNight={activeNight} reducedMotion={reducedMotion} width={10.5} height={7.4} position={[0, 6.8, -11.8]}>
+  return <Frame scale={size.width < 700 ? 0.72 : 1} activeNight={activeNight} reducedMotion={reducedMotion} width={12} height={9.2} position={[0, 7.2, -11.8]}>
     <WorldHtml activeNight={activeNight} className="v3-world-education" distanceFactor={9} position={[0, 0, 0.12]}>
       <p className="v3-world-eyebrow">A little about me</p><h2>Always learning.</h2>
       <p>{profile.introduction}</p>

@@ -35,7 +35,7 @@ export const EXHIBIT_LAYOUT = {
   },
   awards: {
     sign: 32,
-    items: [36, 41, 46, 51, 56, 61],
+    items: [36, 42, 48, 54, 60],
   },
   projects: {
     sign: 72,

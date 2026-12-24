@@ -276,21 +276,6 @@ export const awards = [
     media: AWARD_MEDIA["shenzhen-tech-youth"],
     exhibit: "signal-stack",
   },
-  {
-    id: "buildathon-3rd",
-    timelineDate: "2025.02",
-    timelineLabel: "Buildathon",
-    placement: "3rd Place",
-    posterRank: "3",
-    posterSup: "rd",
-    posterCaption: "UNSW Buildathon 竞赛第三名 · 太阳能自主水质监测三体船（数据与通信负责人）。",
-    title: "UNSW Buildathon 竞赛第三名",
-    organization: "UNSW Sydney · 自主水质监测三体船",
-    date: "2025.02",
-    detail:
-      "在 UNSW Buildathon 竞赛中担任数据与通信负责人，打造太阳能驱动水质监测三体船，负责船载 Arduino 传感器数据采集、约 10 米双端蓝牙稳定通信链路及岸端流式可视化与持久化存储，斩获竞赛第三名。",
-    exhibit: "route-map",
-  },
 ];
 
 const awardsEn = [
@@ -374,40 +359,26 @@ const awardsEn = [
     media: AWARD_MEDIA_EN["shenzhen-tech-youth"],
     exhibit: "signal-stack",
   },
-  {
-    id: "buildathon-3rd",
-    timelineDate: "2025.02",
-    timelineLabel: "Buildathon",
-    placement: "3rd Place",
-    posterRank: "3",
-    posterSup: "rd",
-    posterCaption: "UNSW Buildathon 3rd Place · Solar-Powered Autonomous Water-Quality Trimaran (Data & Comms Lead).",
-    title: "UNSW Buildathon · 3rd Place",
-    organization: "UNSW Sydney · Autonomous Water-Quality Trimaran",
-    date: "2025.02",
-    detail:
-      "Served as Data & Communications Lead in the UNSW Buildathon, building a solar-powered water-quality monitoring trimaran with onboard Arduino telemetry, a stable ~10 m dual-Arduino Bluetooth link, and real-time shore streaming visualization and persistence.",
-    exhibit: "route-map",
-  },
 ];
 
 // Projects sorted chronologically along the walk track (2025.02 -> 2025.10 -> 2026.08 -> 2026.09)
 export const projects = [
   {
     id: "water-trimaran",
-    timelineDate: "2025.02",
-    timelineLabel: "三体船",
-    eyebrow: "团队项目 · Buildathon 第三名 · 2025.02",
-    title: "自主水质监测三体船",
+    timelineDate: "2024.10",
+    timelineLabel: "Buildathon",
+    eyebrow: "团队项目 · UNSW Buildathon 第三名 · 2024.10",
+    title: "自主水质监测三体船 · UNSW Buildathon 第三名",
     summary:
-      "太阳能驱动水质监测三体船（Buildathon 竞赛第三名），担任数据与通信负责人，搭建双 Arduino 10 米蓝牙稳定链路与岸端流式可视化。",
+      "UNSW Mechatronics Society Buildathon 竞赛第三名（Team 14），担任数据与通信负责人，打造太阳能水质监测三体船与双 Arduino 10 米蓝牙稳定链路。",
     detail:
-      "端到端打通船载 Arduino 水质传感器采集、蓝牙无线回传、岸端流式管道可视化与持久化存储。",
+      "在 UNSW Buildathon 竞赛中担任数据与通信负责人，端到端打通船载 Arduino 水质传感器采集、约 10 米蓝牙无线回传、岸端流式管道可视化与持久化存储，助力 Team 14 斩获第三名。",
     details: [
+      "荣获 UNSW Mechatronics Society Buildathon 竞赛第三名（Team 14，2024.10.28）。",
       "打造太阳能驱动水质监测三体船，负责船载 Arduino 传感器数据采集并接入流式管道，在岸端实现实时可视化与持久化存储。",
       "在船端与岸端两块 Arduino 间搭建蓝牙通信链路，在约 10 米距离内保持实时数据稳定回传。",
     ],
-    tags: ["Arduino", "蓝牙通信", "流式数据管道", "实时可视化", "太阳能硬件"],
+    tags: ["UNSW Buildathon 3rd", "Arduino", "蓝牙通信", "流式数据管道", "太阳能硬件"],
     art: "water-trimaran",
     media: PROJECT_MEDIA["water-trimaran"],
     links: [],
@@ -501,19 +472,20 @@ export const projects = [
 const projectsEn = [
   {
     id: "water-trimaran",
-    timelineDate: "2025.02",
-    timelineLabel: "Trimaran",
-    eyebrow: "Team Project · Buildathon 3rd Place · 2025.02",
-    title: "Autonomous Water-Quality Trimaran",
+    timelineDate: "2024.10",
+    timelineLabel: "Buildathon",
+    eyebrow: "Team Project · UNSW Buildathon 3rd Place · 2024.10",
+    title: "Autonomous Water-Quality Trimaran · Buildathon 3rd Place",
     summary:
-      "Solar-powered water-quality monitoring trimaran (UNSW Buildathon 3rd Place). Led data & communications with a ~10 m dual-Arduino Bluetooth link and live shore visualization.",
+      "3rd Place at UNSW Mechatronics Society Buildathon (Team 14). Led data & communications for a solar-powered water-quality trimaran with a ~10 m dual-Arduino Bluetooth link.",
     detail:
-      "End-to-end telemetry from onboard Arduino water sensors over Bluetooth to a shore streaming pipeline with live charts and persistent storage.",
+      "Served as Data & Communications Lead in the UNSW Buildathon, building an end-to-end telemetry loop from onboard Arduino water sensors over Bluetooth to a shore streaming dashboard with persistent storage.",
     details: [
+      "Won 3rd Place in the UNSW Mechatronics Society Buildathon (Team 14, 28 Oct 2024).",
       "Built a solar-powered autonomous water-quality monitoring trimaran; engineered onboard Arduino sensor sampling into a shore streaming pipeline for real-time visualization and persistent storage.",
       "Established a dual-Arduino Bluetooth telemetry link maintaining reliable real-time transmission across ~10 meters during live water trials.",
     ],
-    tags: ["Arduino", "Bluetooth Telemetry", "Streaming Pipeline", "Live Visualization", "Solar Hardware"],
+    tags: ["UNSW Buildathon 3rd", "Arduino", "Bluetooth Telemetry", "Streaming Pipeline", "Solar Hardware"],
     art: "water-trimaran",
     media: PROJECT_MEDIA_EN["water-trimaran"],
     links: [],
