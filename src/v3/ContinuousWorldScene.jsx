@@ -143,14 +143,19 @@ function CameraRig({ motionRef, playerRef, reducedMotion, testStateRef }) {
     const aspect = Math.max(0.1, size.width / Math.max(1, size.height));
     const visibleWidth = perspectiveVisibleWidth(aspect);
     const direction = motionRef.current.moving ? motionRef.current.direction : 0;
-    const targetX = player.position.x + direction * visibleWidth * 0.25;
+    const speed = motionRef.current.speed ?? 0;
+    const isAutopilot = Boolean(motionRef.current.autopilot);
+    const leadFactor = isAutopilot ? 0 : Math.min(1, speed / 10);
+    const targetX = player.position.x + direction * visibleWidth * 0.12 * leadFactor;
 
     if (!cameraState.initialized || reducedMotion) {
       cameraState.x = targetX;
       cameraState.velocity = 0;
       cameraState.initialized = true;
     } else {
-      const acceleration = (targetX - cameraState.x) * 25 - cameraState.velocity * 10;
+      const stiffness = isAutopilot ? 64 : 49;
+      const damping = isAutopilot ? 16 : 14;
+      const acceleration = (targetX - cameraState.x) * stiffness - cameraState.velocity * damping;
       cameraState.velocity += acceleration * delta;
       cameraState.x += cameraState.velocity * delta;
     }
@@ -348,10 +353,11 @@ function useContinuousInput({ blocked, inputRef }) {
   }, [blocked, inputRef]);
 }
 
-function updateMotion(motionRef, velocity) {
+function updateMotion(motionRef, velocity, autopilot = false) {
   const speed = Math.abs(velocity);
   motionRef.current.speed = speed;
   motionRef.current.moving = speed > 0.01;
+  motionRef.current.autopilot = autopilot;
   if (speed > 0.01) motionRef.current.direction = Math.sign(velocity);
 }
 
@@ -499,16 +505,34 @@ function MovementController({
         : TRACK_LENGTH - shortDistance;
 
       if (shortDistance < ARRIVAL_THRESHOLD) {
-        autopilotRef.current = null;
-      } else {
-        const velocity = autopilot.direction * autopilotSpeed(distance);
-        input.wheelVelocity = velocity;
+        player.position.x += shortDelta;
+        input.wheelVelocity = 0;
         input.touchMomentum = 0;
-        player.position.x += velocity * delta;
-        updateMotion(motionRef, velocity);
-        reportPosition({ autopilotRef, lastSectionRef, motionRef, onPlayerXChange, onSectionChange, player, testStateRef, velocity });
+        autopilotRef.current = null;
+        updateMotion(motionRef, 0, false);
+        reportPosition({ autopilotRef, lastSectionRef, motionRef, onPlayerXChange, onSectionChange, player, testStateRef, velocity: 0 });
         return;
       }
+
+      const speed = autopilotSpeed(distance);
+      const step = speed * delta;
+      if (autopilot.direction === Math.sign(shortDelta) && step >= shortDistance) {
+        player.position.x += shortDelta;
+        input.wheelVelocity = 0;
+        input.touchMomentum = 0;
+        autopilotRef.current = null;
+        updateMotion(motionRef, 0, false);
+        reportPosition({ autopilotRef, lastSectionRef, motionRef, onPlayerXChange, onSectionChange, player, testStateRef, velocity: 0 });
+        return;
+      }
+
+      const velocity = autopilot.direction * speed;
+      input.wheelVelocity = 0;
+      input.touchMomentum = 0;
+      player.position.x += velocity * delta;
+      updateMotion(motionRef, velocity, true);
+      reportPosition({ autopilotRef, lastSectionRef, motionRef, onPlayerXChange, onSectionChange, player, testStateRef, velocity });
+      return;
     }
 
     const keyboardDirection = Number(input.right || input.touchRight) - Number(input.left || input.touchLeft);

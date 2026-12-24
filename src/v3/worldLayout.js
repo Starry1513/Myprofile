@@ -11,12 +11,12 @@ export const SWIPE_SENSITIVITY = 0.3;
 export const FLING_SENSITIVITY = 0.06;
 export const TOUCH_MOMENTUM_FRICTION = 2.5;
 
-export const AUTOPILOT_MAX_SPEED = 100;
-export const AUTOPILOT_DECEL_DISTANCE = 60;
-export const AUTOPILOT_MIN_SPEED = 2;
-export const AUTOPILOT_WALK_DISTANCE = 3;
+export const AUTOPILOT_MAX_SPEED = 45;
+export const AUTOPILOT_DECEL_DISTANCE = 10;
+export const AUTOPILOT_MIN_SPEED = 1.5;
+export const AUTOPILOT_WALK_DISTANCE = 2;
 export const AUTOPILOT_WALK_SPEED = 4;
-export const ARRIVAL_THRESHOLD = 0.3;
+export const ARRIVAL_THRESHOLD = 0.08;
 
 // Sorted by rangeStart. The final Home range wraps across the end of the track.
 export const WORLD_SECTIONS = [
@@ -100,16 +100,8 @@ export function applyFriction(velocity, deltaSeconds, friction = SCROLL_FRICTION
 
 export function autopilotSpeed(distance) {
   if (distance <= ARRIVAL_THRESHOLD) return 0;
-  if (distance < AUTOPILOT_WALK_DISTANCE) {
-    const progress = (distance - ARRIVAL_THRESHOLD) / (AUTOPILOT_WALK_DISTANCE - ARRIVAL_THRESHOLD);
-    const inverse = 1 - progress;
-    const eased = 1 - inverse * inverse * inverse;
-    return AUTOPILOT_MIN_SPEED + (AUTOPILOT_WALK_SPEED - AUTOPILOT_MIN_SPEED) * eased;
-  }
-  if (distance < AUTOPILOT_DECEL_DISTANCE) {
-    return Math.max(AUTOPILOT_MAX_SPEED * Math.sqrt(distance / AUTOPILOT_DECEL_DISTANCE), AUTOPILOT_MIN_SPEED);
-  }
-  return AUTOPILOT_MAX_SPEED;
+  // Smooth exponential-style brake: fast cruise, crisp deceleration with zero overshoot.
+  return Math.min(AUTOPILOT_MAX_SPEED, Math.max(AUTOPILOT_MIN_SPEED, distance * 5.2));
 }
 
 export function circularNavEntries(activeSection, order) {
