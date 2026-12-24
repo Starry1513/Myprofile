@@ -11,12 +11,12 @@ export const SWIPE_SENSITIVITY = 0.3;
 export const FLING_SENSITIVITY = 0.06;
 export const TOUCH_MOMENTUM_FRICTION = 2.5;
 
-export const AUTOPILOT_MAX_SPEED = 45;
+export const AUTOPILOT_MAX_SPEED = 85;
 export const AUTOPILOT_DECEL_DISTANCE = 10;
 export const AUTOPILOT_MIN_SPEED = 1.5;
 export const AUTOPILOT_WALK_DISTANCE = 2;
 export const AUTOPILOT_WALK_SPEED = 4;
-export const ARRIVAL_THRESHOLD = 0.08;
+export const ARRIVAL_THRESHOLD = 0.05;
 
 // Sorted by rangeStart. The final Home range wraps across the end of the track.
 export const WORLD_SECTIONS = [
@@ -100,8 +100,30 @@ export function applyFriction(velocity, deltaSeconds, friction = SCROLL_FRICTION
 
 export function autopilotSpeed(distance) {
   if (distance <= ARRIVAL_THRESHOLD) return 0;
-  // Smooth exponential-style brake: fast cruise, crisp deceleration with zero overshoot.
   return Math.min(AUTOPILOT_MAX_SPEED, Math.max(AUTOPILOT_MIN_SPEED, distance * 5.2));
+}
+
+// Fast-launch sprint with silky, zero-overshoot brake: cubic-bezier(0.16, 1, 0.3, 1).
+export function easeSprintBrake(progress) {
+  const u = Math.max(0, Math.min(1, progress));
+  if (u <= 0) return 0;
+  if (u >= 1) return 1;
+  // Solve B_x(t) = u for t via Newton-Raphson (P1x = 0.16, P2x = 0.30).
+  let t = u;
+  for (let i = 0; i < 5; i += 1) {
+    const inv = 1 - t;
+    const x = 3 * inv * inv * t * 0.16 + 3 * inv * t * t * 0.3 + t * t * t;
+    const dx = 3 * inv * inv * 0.16 + 6 * inv * t * (0.3 - 0.16) + 3 * t * t * (1 - 0.3);
+    if (Math.abs(dx) < 1e-6) break;
+    t = Math.max(0, Math.min(1, t - (x - u) / dx));
+  }
+  const inv = 1 - t;
+  // P1y = 1.0, P2y = 1.0 -> crisp sprint launch, silky progressive brake to 0 velocity.
+  return 3 * inv * inv * t + 3 * inv * t * t + t * t * t;
+}
+
+export function autopilotDuration(distance) {
+  return Math.max(0.45, Math.min(0.95, 0.4 + Math.abs(distance) / 115));
 }
 
 export function circularNavEntries(activeSection, order) {

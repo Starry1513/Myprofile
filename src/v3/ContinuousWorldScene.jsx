@@ -14,9 +14,10 @@ import {
   TRACK_LENGTH,
   acceleratedMoveSpeed,
   applyFriction,
-  autopilotSpeed,
+  autopilotDuration,
   clampCameraCenter,
   circularDelta,
+  easeSprintBrake,
   perspectiveVisibleWidth,
   sectionAnchor,
   sectionAtPosition,
@@ -152,10 +153,15 @@ function CameraRig({ motionRef, playerRef, reducedMotion, testStateRef }) {
       cameraState.x = targetX;
       cameraState.velocity = 0;
       cameraState.initialized = true;
+    } else if (isAutopilot) {
+      // Tight, silky follow during sprint-and-brake: subtle dynamic lag at peak speed,
+      // settling dead-center at the exact moment the cat finishes braking (zero recoil).
+      const prevX = cameraState.x;
+      const follow = 1 - Math.exp(-24 * delta);
+      cameraState.x += (player.position.x - cameraState.x) * follow;
+      cameraState.velocity = delta > 0 ? (cameraState.x - prevX) / delta : 0;
     } else {
-      const stiffness = isAutopilot ? 64 : 49;
-      const damping = isAutopilot ? 16 : 14;
-      const acceleration = (targetX - cameraState.x) * stiffness - cameraState.velocity * damping;
+      const acceleration = (targetX - cameraState.x) * 49 - cameraState.velocity * 14;
       cameraState.velocity += acceleration * delta;
       cameraState.x += cameraState.velocity * delta;
     }
@@ -422,16 +428,31 @@ function MovementController({
     let direction = Math.sign(navigationRequest.direction || 0);
     if (!direction && player) direction = Math.sign(circularDelta(player.position.x, targetX, TRACK_LENGTH)) || 1;
 
-    if (reducedMotion && player) {
-      const shortDelta = circularDelta(player.position.x, targetX, TRACK_LENGTH);
-      const signedDistance = direction === Math.sign(shortDelta)
+    const shortDelta = player ? circularDelta(player.position.x, targetX, TRACK_LENGTH) : 0;
+    const signedDistance = !player
+      ? 0
+      : direction === Math.sign(shortDelta) || shortDelta === 0
         ? shortDelta
         : direction * (TRACK_LENGTH - Math.abs(shortDelta));
+
+    if (reducedMotion && player) {
       player.position.x += signedDistance;
       autopilotRef.current = null;
       return;
     }
-    autopilotRef.current = { targetX, direction };
+    if (!player || Math.abs(signedDistance) < ARRIVAL_THRESHOLD) {
+      if (player) player.position.x += signedDistance;
+      autopilotRef.current = null;
+      return;
+    }
+    autopilotRef.current = {
+      startX: player.position.x,
+      signedDistance,
+      targetX,
+      direction,
+      elapsed: 0,
+      duration: autopilotDuration(signedDistance),
+    };
   }, [navigationRequest, playerRef, reducedMotion]);
 
   useEffect(() => {
@@ -497,39 +518,24 @@ function MovementController({
     const autopilot = autopilotRef.current;
     if (autopilot && (userKeyed || userScrolled || userSwiped)) {
       autopilotRef.current = null;
+      motionRef.current.autopilot = false;
     } else if (autopilot) {
-      const shortDelta = circularDelta(player.position.x, autopilot.targetX, TRACK_LENGTH);
-      const shortDistance = Math.abs(shortDelta);
-      const distance = autopilot.direction === Math.sign(shortDelta)
-        ? shortDistance
-        : TRACK_LENGTH - shortDistance;
-
-      if (shortDistance < ARRIVAL_THRESHOLD) {
-        player.position.x += shortDelta;
-        input.wheelVelocity = 0;
-        input.touchMomentum = 0;
-        autopilotRef.current = null;
-        updateMotion(motionRef, 0, false);
-        reportPosition({ autopilotRef, lastSectionRef, motionRef, onPlayerXChange, onSectionChange, player, testStateRef, velocity: 0 });
-        return;
-      }
-
-      const speed = autopilotSpeed(distance);
-      const step = speed * delta;
-      if (autopilot.direction === Math.sign(shortDelta) && step >= shortDistance) {
-        player.position.x += shortDelta;
-        input.wheelVelocity = 0;
-        input.touchMomentum = 0;
-        autopilotRef.current = null;
-        updateMotion(motionRef, 0, false);
-        reportPosition({ autopilotRef, lastSectionRef, motionRef, onPlayerXChange, onSectionChange, player, testStateRef, velocity: 0 });
-        return;
-      }
-
-      const velocity = autopilot.direction * speed;
+      const prevX = player.position.x;
+      autopilot.elapsed += delta;
+      const progress = Math.min(1, autopilot.elapsed / autopilot.duration);
+      const eased = easeSprintBrake(progress);
+      player.position.x = autopilot.startX + autopilot.signedDistance * eased;
+      const velocity = delta > 0 ? (player.position.x - prevX) / delta : 0;
       input.wheelVelocity = 0;
       input.touchMomentum = 0;
-      player.position.x += velocity * delta;
+
+      if (progress >= 1) {
+        autopilotRef.current = null;
+        updateMotion(motionRef, 0, false);
+        reportPosition({ autopilotRef, lastSectionRef, motionRef, onPlayerXChange, onSectionChange, player, testStateRef, velocity: 0 });
+        return;
+      }
+
       updateMotion(motionRef, velocity, true);
       reportPosition({ autopilotRef, lastSectionRef, motionRef, onPlayerXChange, onSectionChange, player, testStateRef, velocity });
       return;
