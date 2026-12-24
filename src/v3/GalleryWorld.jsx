@@ -1,7 +1,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
-import { awards, experiences, profile, projects } from "./content";
+import { getContent } from "./content";
 import { EXHIBIT_LAYOUT, TILE_WIDTH, TRACK_LENGTH } from "./worldLayout";
 import { CircularSlot, WorldHtml } from "./WorldPrimitives";
 import { ReferenceModel } from "./ReferenceModels";
@@ -70,6 +70,7 @@ function HomeControls({
 }
 function Education({
   activeNight,
+  profile,
   reducedMotion
 }) {
   const {
@@ -184,6 +185,7 @@ function ExperienceExhibit({
 }
 export default function GalleryWorld({
   activeNight,
+  lang = "zh",
   motionRef,
   playerRef,
   reducedMotion,
@@ -193,6 +195,7 @@ export default function GalleryWorld({
   onOpenProject,
   onToggleTheme
 }) {
+  const { awards, experiences, profile, projects } = useMemo(() => getContent(lang), [lang]);
   const entries = useMemo(() => [{
     id: "lighting",
     x: 24,
@@ -218,15 +221,15 @@ export default function GalleryWorld({
     title: item.title,
     label: `Open ${item.title} details`,
     onInteract: () => onOpenExperience(item)
-  }))], [onOpenAward, onOpenExperience, onOpenProject, onToggleTheme]);
+  }))], [awards, experiences, onOpenAward, onOpenExperience, onOpenProject, onToggleTheme, projects]);
   return <NearbyInteractions entries={entries} playerRef={playerRef} blocked={blocked}>
     {Array.from({
       length: TRACK_LENGTH / TILE_WIDTH
     }, (_, index) => <CircularSlot baseX={index * TILE_WIDTH} playerRef={playerRef} key={index}><ReferenceModel kind="alley" activeNight={activeNight} scale={12} rotation={[0, Math.PI, 0]} /></CircularSlot>)}
-    <CircularSlot baseX={0} playerRef={playerRef}><HeroExhibit activeNight={activeNight} reducedMotion={reducedMotion} /><HomeControls activeNight={activeNight} reducedMotion={reducedMotion} /><DirectionSign activeNight={activeNight} label="Explore" reducedMotion={reducedMotion} position={[3, 0, -1.6]} /></CircularSlot>
-    <CircularSlot baseX={EXHIBIT_LAYOUT.home.education} playerRef={playerRef}><Education activeNight={activeNight} reducedMotion={reducedMotion} /></CircularSlot>
+    <CircularSlot baseX={0} playerRef={playerRef}><HeroExhibit activeNight={activeNight} profile={profile} reducedMotion={reducedMotion} /><HomeControls activeNight={activeNight} reducedMotion={reducedMotion} /><DirectionSign activeNight={activeNight} label="Explore" reducedMotion={reducedMotion} position={[3, 0, -1.6]} /></CircularSlot>
+    <CircularSlot baseX={EXHIBIT_LAYOUT.home.education} playerRef={playerRef}><Education activeNight={activeNight} profile={profile} reducedMotion={reducedMotion} /></CircularSlot>
     <CircularSlot baseX={24} playerRef={playerRef}><LightSwitch activeNight={activeNight} reducedMotion={reducedMotion} onToggleTheme={onToggleTheme} /></CircularSlot>
-    {["awards", "projects"].map(id => <CircularSlot key={id} baseX={EXHIBIT_LAYOUT[id].sign} playerRef={playerRef}><DirectionSign activeNight={activeNight} reducedMotion={reducedMotion} label={id[0].toUpperCase() + id.slice(1)} position={[0, 0, -2.8]} /></CircularSlot>)}
+    {["awards", "projects", "experience"].map(id => <CircularSlot key={id} baseX={EXHIBIT_LAYOUT[id].sign} playerRef={playerRef}><DirectionSign activeNight={activeNight} reducedMotion={reducedMotion} label={id[0].toUpperCase() + id.slice(1)} position={[0, 0, -2.8]} /></CircularSlot>)}
     {awards.map((award, index) => <CircularSlot key={award.id} baseX={EXHIBIT_LAYOUT.awards.items[index]} playerRef={playerRef}><AwardExhibit award={award} activeNight={activeNight} reducedMotion={reducedMotion} onOpen={onOpenAward} /></CircularSlot>)}
     {awards.filter((award) => award.posterRank).map((award, index) => <CircularSlot key={`poster-${award.id}`} baseX={46 + index * 11} playerRef={playerRef}><AwardWall award={award} activeNight={activeNight} reducedMotion={reducedMotion} /></CircularSlot>)}
     {projects.map((project, index) => <CircularSlot key={project.id} baseX={EXHIBIT_LAYOUT.projects.items[index]} playerRef={playerRef}><ProjectExhibit project={project} activeNight={activeNight} reducedMotion={reducedMotion} onOpen={onOpenProject} /></CircularSlot>)}

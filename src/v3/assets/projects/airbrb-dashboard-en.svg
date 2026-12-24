@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 625" fill="none">
+  <rect width="900" height="625" fill="#faf9f6"/>
+  <rect x="40" y="30" width="820" height="58" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="70" y="67" font-family="sans-serif" font-size="22" font-weight="800" fill="#df292f">AirBrB</text>
+  <rect x="220" y="44" width="380" height="30" rx="15" fill="#f3f3ef" stroke="#ccc"/>
+  <text x="242" y="64" font-family="sans-serif" font-size="13" fill="#666">Sydney · 2 Guests · Price / Rating / JSONB Filter...</text>
+  <rect x="720" y="44" width="120" height="30" rx="15" fill="#1a1a1a"/>
+  <text x="780" y="64" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#fff">Host Console</text>
+
+  <rect x="40" y="108" width="510" height="260" rx="14" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="64" y="142" font-family="sans-serif" font-size="17" font-weight="700" fill="#1a1a1a">30-Day Host Revenue Trend</text>
+  <text x="392" y="142" font-family="sans-serif" font-size="14" font-weight="700" fill="#2d7a3e">AU$ 14,280 (+18%)</text>
+  <g fill="#1a1a1a">
+    <rect x="74" y="290" width="24" height="50" rx="4" opacity="0.25"/>
+    <rect x="114" y="260" width="24" height="80" rx="4" opacity="0.35"/>
+    <rect x="154" y="275" width="24" height="65" rx="4" opacity="0.3"/>
+    <rect x="194" y="230" width="24" height="110" rx="4" opacity="0.5"/>
+    <rect x="234" y="210" width="24" height="130" rx="4" opacity="0.65"/>
+    <rect x="274" y="245" width="24" height="95" rx="4" opacity="0.45"/>
+    <rect x="314" y="195" width="24" height="145" rx="4" opacity="0.75"/>
+    <rect x="354" y="185" width="24" height="155" rx="4" fill="#df292f"/>
+    <rect x="394" y="205" width="24" height="135" rx="4" opacity="0.7"/>
+    <rect x="434" y="175" width="24" height="165" rx="4" fill="#df292f"/>
+    <rect x="474" y="190" width="24" height="150" rx="4" opacity="0.8"/>
+  </g>
+  <line x1="64" y1="342" x2="520" y2="342" stroke="#1a1a1a" stroke-width="1.5"/>
+
+  <rect x="570" y="108" width="290" height="260" rx="14" fill="#1a1a1a"/>
+  <rect x="592" y="128" width="156" height="26" rx="13" fill="#333" stroke="#a68642"/>
+  <text x="670" y="146" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#e9c878">DeepSeek AI Insights</text>
+  <text x="592" y="184" font-family="sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">Suggested: AU$ 215 / night</text>
+  <text x="592" y="210" font-family="sans-serif" font-size="12.5" fill="#d0cec8">• 84% occupancy (+11% vs peers)</text>
+  <text x="592" y="234" font-family="sans-serif" font-size="12.5" fill="#d0cec8">• Themes: great location &amp; light</text>
+  <text x="592" y="258" font-family="sans-serif" font-size="12.5" fill="#d0cec8">• Untrusted review isolation guard</text>
+  <text x="592" y="282" font-family="sans-serif" font-size="12.5" fill="#d0cec8">• Zod schema + fingerprint cache</text>
+  <rect x="592" y="310" width="246" height="36" rx="8" fill="#2d7a3e"/>
+  <text x="715" y="333" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#fff">Cache Hit · Rate-Limit Protected</text>
+
+  <rect x="40" y="390" width="260" height="196" rx="14" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="62" y="424" font-family="sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">Type-Safe Full-Stack API</text>
+  <text x="62" y="454" font-family="sans-serif" font-size="13.5" fill="#555">• Hono + Drizzle ORM</text>
+  <text x="62" y="480" font-family="sans-serif" font-size="13.5" fill="#555">• PostgreSQL (Supabase)</text>
+  <text x="62" y="506" font-family="sans-serif" font-size="13.5" fill="#555">• Vercel Serverless REST</text>
+  <text x="62" y="532" font-family="sans-serif" font-size="13.5" fill="#555">• Zod Validation + JSONB</text>
+
+  <rect x="320" y="390" width="260" height="196" rx="14" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="342" y="424" font-family="sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">Transactions &amp; Security</text>
+  <text x="342" y="454" font-family="sans-serif" font-size="13.5" fill="#555">• Server-side pricing guard</text>
+  <text x="342" y="480" font-family="sans-serif" font-size="13.5" fill="#555">• DB row locks vs overbooking</text>
+  <text x="342" y="506" font-family="sans-serif" font-size="13.5" fill="#555">• bcrypt password hashing</text>
+  <text x="342" y="532" font-family="sans-serif" font-size="13.5" fill="#555">• Revocable expiring JWTs</text>
+
+  <rect x="600" y="390" width="260" height="196" rx="14" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="622" y="424" font-family="sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">Automated Tests &amp; CI</text>
+  <text x="622" y="454" font-family="sans-serif" font-size="13.5" fill="#555">• In-memory Postgres (PGlite)</text>
+  <text x="622" y="480" font-family="sans-serif" font-size="13.5" fill="#555">• 40 API integration tests</text>
+  <text x="622" y="506" font-family="sans-serif" font-size="13.5" fill="#555">• LLM mocks + Cypress E2E</text>
+  <text x="622" y="532" font-family="sans-serif" font-size="13.5" fill="#555">• GitHub Actions CI pipeline</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 625" fill="none">
+  <rect width="900" height="625" fill="#f5f5f2"/>
+  <rect x="52" y="48" width="796" height="528" rx="16" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.5"/>
+  <text x="90" y="102" font-family="sans-serif" font-size="22" font-weight="700" fill="#1a1a1a">AI Host Insights Governance Pipeline (Prompt Security &amp; Cost Control)</text>
+
+  <rect x="90" y="144" width="160" height="106" rx="12" fill="#f7f7f4" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="170" y="180" text-anchor="middle" font-family="sans-serif" font-size="14.5" font-weight="700" fill="#1a1a1a">1. SQL Aggregate</text>
+  <text x="170" y="206" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#555">Occupancy · Revenue</text>
+  <text x="170" y="226" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#555">Ratings · Peer Avg</text>
+
+  <path d="M254 197 L286 197" stroke="#1a1a1a" stroke-width="2.5"/>
+  <rect x="290" y="144" width="170" height="106" rx="12" fill="#fff5f5" stroke="#df292f" stroke-width="2"/>
+  <text x="375" y="180" text-anchor="middle" font-family="sans-serif" font-size="14.5" font-weight="700" fill="#df292f">2. Injection Guard</text>
+  <text x="375" y="206" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#555">Untrusted reviews</text>
+  <text x="375" y="226" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#555">Structured isolation</text>
+
+  <path d="M464 197 L496 197" stroke="#1a1a1a" stroke-width="2.5"/>
+  <rect x="500" y="144" width="150" height="106" rx="12" fill="#1a1a1a"/>
+  <text x="575" y="180" text-anchor="middle" font-family="sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">3. DeepSeek</text>
+  <text x="575" y="206" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#ccc">Pricing guidance</text>
+  <text x="575" y="226" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#ccc">Feedback themes</text>
+
+  <path d="M654 197 L686 197" stroke="#1a1a1a" stroke-width="2.5"/>
+  <rect x="690" y="144" width="122" height="106" rx="12" fill="#eef6ee" stroke="#2d7a3e" stroke-width="2"/>
+  <text x="751" y="180" text-anchor="middle" font-family="sans-serif" font-size="14.5" font-weight="700" fill="#2d7a3e">4. Validate</text>
+  <text x="751" y="206" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#555">Zod Schema</text>
+  <text x="751" y="226" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#555">Cache &amp; Limit</text>
+
+  <rect x="90" y="294" width="722" height="240" rx="12" fill="#1e1f22"/>
+  <text x="118" y="334" font-family="monospace" font-size="15" fill="#7fd99a">PASS  tests/api/bookings.transaction.test.ts  (Row-Lock Concurrency Guard)</text>
+  <text x="118" y="366" font-family="monospace" font-size="15" fill="#7fd99a">PASS  tests/api/insights.security.test.ts     (Prompt Injection Isolation + Zod)</text>
+  <text x="118" y="398" font-family="monospace" font-size="15" fill="#7fd99a">PASS  tests/api/listings.jsonb.test.ts        (PostgreSQL PGlite Search &amp; Paging)</text>
+  <text x="118" y="430" font-family="monospace" font-size="15" fill="#7fd99a">PASS  cypress/e2e/host-and-guest-flow.cy.ts   (Full Booking &amp; Review Lifecycle)</text>
+  <line x1="118" y1="458" x2="782" y2="458" stroke="#444"/>
+  <text x="118" y="496" font-family="monospace" font-size="16" font-weight="700" fill="#ffffff">Tests: 40 passed, 40 total · PGlite In-Memory Postgres · GitHub Actions Green</text>
+</svg>

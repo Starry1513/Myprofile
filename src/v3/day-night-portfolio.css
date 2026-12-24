@@ -144,6 +144,44 @@ body.v3-page #root {
   opacity: 1;
 }
 
+.v3-lang-switch {
+  position: fixed;
+  top: 16px;
+  left: 20px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  background: var(--v3-background);
+  border: 1.5px solid var(--v3-ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--v3-line);
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.v3-lang-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--v3-muted);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.v3-lang-switch button:hover {
+  color: var(--v3-ink);
+}
+
+.v3-lang-switch button.is-active {
+  background: var(--v3-ink);
+  color: var(--v3-background);
+  font-weight: 700;
+}
+
 .v3-world-html {
   color: var(--v3-world-ink);
   font-family: "Patrick Hand", "LXGW WenKai", cursive;
@@ -886,7 +924,7 @@ body.v3-page #root {
   top: 16px;
   left: 50%;
   transform: translateX(-50%) translateY(-10px);
-  width: min(1020px, calc(100vw - 36px));
+  width: min(960px, calc(100vw - 240px));
   z-index: 16;
   opacity: 0;
   pointer-events: none;
@@ -985,8 +1023,16 @@ body.v3-page #root {
 }
 
 @media (max-width: 700px) {
+  .v3-lang-switch {
+    top: 12px;
+    left: 12px;
+  }
+  .v3-lang-switch button {
+    padding: 3px 9px;
+    font-size: 13px;
+  }
   .v3-project-timeline {
-    top: 14px;
+    top: 52px;
     width: calc(100vw - 24px);
   }
   .v3-project-timeline__track {

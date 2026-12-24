@@ -596,6 +596,7 @@ function TestBridge({ activeNight, testStateRef }) {
 
 function SceneContents({
   activeTheme,
+  lang,
   onToggleTheme,
   onReady,
   blocked,
@@ -633,6 +634,7 @@ function SceneContents({
       <ShadowFloor activeNight={activeNight} playerRef={playerRef} />
       <GalleryWorld
         blocked={blocked}
+        lang={lang}
         onToggleTheme={onToggleTheme}
         activeNight={activeNight}
         motionRef={motionRef}
@@ -666,6 +668,7 @@ function SceneContents({
 
 export default function ContinuousWorldScene({
   activeTheme = "day",
+  lang = "zh",
   onToggleTheme,
   onReady,
   blocked = false,
@@ -690,6 +693,7 @@ export default function ContinuousWorldScene({
       <Suspense fallback={null}>
       <SceneContents
         activeTheme={activeTheme}
+        lang={lang}
         onToggleTheme={onToggleTheme}
         onReady={onReady}
         blocked={blocked}

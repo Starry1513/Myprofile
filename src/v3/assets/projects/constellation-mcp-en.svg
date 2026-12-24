@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 625" fill="none">
+  <rect width="900" height="625" fill="#1e1f22"/>
+  <rect x="44" y="38" width="812" height="548" rx="16" fill="#26282c" stroke="#555" stroke-width="2"/>
+  <circle cx="74" cy="68" r="7" fill="#df292f"/>
+  <circle cx="96" cy="68" r="7" fill="#e6a23c"/>
+  <circle cx="118" cy="68" r="7" fill="#2d7a3e"/>
+  <text x="148" y="73" font-family="monospace" font-size="15" fill="#c0bdb8">starry-mcp-bridge — Streamable HTTP &amp; Stdio (14 Native Tools)</text>
+
+  <text x="74" y="132" font-family="sans-serif" font-size="16" font-weight="700" fill="#eeeeee">AI MCP 3-Tier Auto-Fallback Device Control Pipeline</text>
+
+  <rect x="74" y="156" width="224" height="128" rx="12" fill="#1a1c1f" stroke="#a68642" stroke-width="2"/>
+  <text x="94" y="188" font-family="monospace" font-size="13" fill="#a68642">TIER 1 · PRIMARY</text>
+  <text x="94" y="218" font-family="sans-serif" font-size="19" font-weight="700" fill="#ffffff">TLS Direct (No ADB)</text>
+  <text x="94" y="246" font-family="sans-serif" font-size="13" fill="#b8b8b2">Read UI tree over encrypted TLS</text>
+  <text x="94" y="268" font-family="sans-serif" font-size="13" fill="#b8b8b2">Native CJK input &amp; gestures</text>
+
+  <path d="M306 220 L338 220" stroke="#eeeeee" stroke-width="2.5"/>
+  <polygon points="338,214 348,220 338,226" fill="#eeeeee"/>
+
+  <rect x="352" y="156" width="214" height="128" rx="12" fill="#1a1c1f" stroke="#777" stroke-width="2"/>
+  <text x="372" y="188" font-family="monospace" font-size="13" fill="#9fb8d4">TIER 2 · FALLBACK</text>
+  <text x="372" y="218" font-family="sans-serif" font-size="19" font-weight="700" fill="#ffffff">UID-Auth Socket</text>
+  <text x="372" y="246" font-family="sans-serif" font-size="13" fill="#b8b8b2">Local UID permission check</text>
+  <text x="372" y="268" font-family="sans-serif" font-size="13" fill="#b8b8b2">Rootless A11y self-healing</text>
+
+  <path d="M574 220 L606 220" stroke="#eeeeee" stroke-width="2.5"/>
+  <polygon points="606,214 616,220 606,226" fill="#eeeeee"/>
+
+  <rect x="620" y="156" width="206" height="128" rx="12" fill="#1a1c1f" stroke="#777" stroke-width="2"/>
+  <text x="640" y="188" font-family="monospace" font-size="13" fill="#9fb8d4">TIER 3 · GUARANTEE</text>
+  <text x="640" y="218" font-family="sans-serif" font-size="19" font-weight="700" fill="#ffffff">ADB Safety Net</text>
+  <text x="640" y="246" font-family="sans-serif" font-size="13" fill="#b8b8b2">Guaranteed fallback path</text>
+  <text x="640" y="268" font-family="sans-serif" font-size="13" fill="#b8b8b2">Reliable AI device takeover</text>
+
+  <text x="74" y="338" font-family="sans-serif" font-size="16" font-weight="700" fill="#eeeeee">14 Built-in Native MCP Tools</text>
+  <g font-family="monospace" font-size="14" fill="#e8e8e2">
+    <rect x="74" y="358" width="136" height="36" rx="6" fill="#33363b" stroke="#666"/><text x="142" y="381" text-anchor="middle">screen_read</text>
+    <rect x="224" y="358" width="136" height="36" rx="6" fill="#33363b" stroke="#666"/><text x="292" y="381" text-anchor="middle">screenshot</text>
+    <rect x="374" y="358" width="136" height="36" rx="6" fill="#33363b" stroke="#666"/><text x="442" y="381" text-anchor="middle">tap / swipe</text>
+    <rect x="524" y="358" width="142" height="36" rx="6" fill="#33363b" stroke="#666"/><text x="595" y="381" text-anchor="middle">type_text(CJK)</text>
+    <rect x="680" y="358" width="146" height="36" rx="6" fill="#33363b" stroke="#666"/><text x="753" y="381" text-anchor="middle">notifications</text>
+    <rect x="74" y="408" width="148" height="36" rx="6" fill="#33363b" stroke="#666"/><text x="148" y="431" text-anchor="middle">device_state</text>
+    <rect x="236" y="408" width="132" height="36" rx="6" fill="#33363b" stroke="#666"/><text x="302" y="431" text-anchor="middle">open_app</text>
+    <rect x="382" y="408" width="138" height="36" rx="6" fill="#33363b" stroke="#666"/><text x="451" y="431" text-anchor="middle">hub_action</text>
+    <rect x="534" y="408" width="138" height="36" rx="6" fill="#33363b" stroke="#666"/><text x="603" y="431" text-anchor="middle">study_stats</text>
+    <rect x="686" y="408" width="140" height="36" rx="6" fill="#33363b" stroke="#666"/><text x="756" y="431" text-anchor="middle">adb_shell</text>
+  </g>
+
+  <rect x="74" y="476" width="752" height="78" rx="10" fill="#1a1c1f" stroke="#444"/>
+  <text x="96" y="508" font-family="monospace" font-size="14" fill="#7fd99a">$ starry-mcp --transport streamable-http --devices auto</text>
+  <text x="96" y="534" font-family="monospace" font-size="13.5" fill="#c0bdb8">&gt; Ready: 14 tools registered · Accessibility auto-heal active · GitHub Pages 1:1 Interactive Demo</text>
+</svg>

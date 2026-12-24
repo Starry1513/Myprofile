@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { profile } from "./content";
+import { profile as defaultProfile } from "./content";
 import { SketchMaterial } from "./SceneMaterials";
 import { SketchEdges } from "./InkEdges";
 import { WorldHtml } from "./WorldPrimitives";
@@ -67,6 +67,7 @@ function Letter({
 
 export default function HeroExhibit({
   activeNight,
+  profile = defaultProfile,
   reducedMotion,
 }) {
   const { size } = useThree();
@@ -116,9 +117,9 @@ export default function HeroExhibit({
         distanceFactor={10}
         position={[0, -2.5, 0.15]}
       >
-        <p className="v3-hero-alias">or Starry · 蒋昱</p>
+        <p className="v3-hero-alias">{profile.alias ?? "or Starry · 蒋昱"}</p>
         <p className="v3-hero-headline">{profile.headline}</p>
-        <p className="v3-hero-intro">Computer Science @ UNSW · Sydney (2025 – 2027)</p>
+        <p className="v3-hero-intro">Computer Science @ UNSW · Sydney (2024 – 2027)</p>
         <nav className="v3-world-contact" aria-label="Yu Jiang contact links">
           {profile.links.map((link) => (
             <a

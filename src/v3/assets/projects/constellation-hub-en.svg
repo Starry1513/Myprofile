@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 625" fill="none">
+  <rect width="900" height="625" fill="#f7f7f4"/>
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#e4e4de" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="625" fill="url(#grid)"/>
+  <rect x="44" y="34" width="812" height="64" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.5"/>
+  <circle cx="78" cy="66" r="14" fill="#1a1a1a"/>
+  <path d="M78 57 L80.5 63.5 L87 66 L80.5 68.5 L78 75 L75.5 68.5 L69 66 L75.5 63.5 Z" fill="#ffffff"/>
+  <text x="106" y="72" font-family="sans-serif" font-size="21" font-weight="700" fill="#1a1a1a">Starry Hub · Cross-Device Sharing Platform</text>
+  <rect x="645" y="50" width="190" height="32" rx="16" fill="#eef6ee" stroke="#2d7a3e" stroke-width="1.5"/>
+  <circle cx="665" cy="66" r="5" fill="#2d7a3e"/>
+  <text x="680" y="71" font-family="sans-serif" font-size="13.5" font-weight="600" fill="#2d7a3e">LAN / Tailscale Online</text>
+
+  <rect x="310" y="214" width="280" height="156" rx="16" fill="#1a1a1a"/>
+  <text x="450" y="256" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#c0bdb8">ZERO-DEPENDENCY HUB</text>
+  <text x="450" y="292" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#ffffff">Zero-Dep Node.js Hub</text>
+  <text x="450" y="324" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#d4d4ce">Clipboard · Replies · File Transfer</text>
+  <text x="450" y="348" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#a68642">TLS · FTP · DLNA · WebSocket</text>
+
+  <path d="M260 205 L310 258" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M260 405 L310 338" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M640 205 L590 258" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M640 405 L590 338" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 5"/>
+
+  <rect x="44" y="138" width="216" height="122" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="62" y="170" font-family="sans-serif" font-size="16.5" font-weight="700" fill="#1a1a1a">Windows Desktop</text>
+  <text x="62" y="198" font-family="sans-serif" font-size="12.5" fill="#555">• Desktop reply for chat DMs</text>
+  <text x="62" y="220" font-family="sans-serif" font-size="12.5" fill="#555">• Auto SMS OTP extraction</text>
+  <text x="62" y="242" font-family="sans-serif" font-size="12.5" fill="#555">• Low-latency scrcpy mirror</text>
+
+  <rect x="44" y="352" width="216" height="122" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="62" y="384" font-family="sans-serif" font-size="16.5" font-weight="700" fill="#1a1a1a">macOS Menu Bar App</text>
+  <text x="62" y="412" font-family="sans-serif" font-size="12.5" fill="#555">• Native Swift lightweight agent</text>
+  <text x="62" y="434" font-family="sans-serif" font-size="12.5" fill="#555">• Loop-free shared clipboard</text>
+  <text x="62" y="456" font-family="sans-serif" font-size="12.5" fill="#555">• Custom-path file transfer</text>
+
+  <rect x="640" y="138" width="216" height="122" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="658" y="170" font-family="sans-serif" font-size="16.5" font-weight="700" fill="#1a1a1a">Custom Android Client</text>
+  <text x="658" y="198" font-family="sans-serif" font-size="12.5" fill="#555">• Zero-Gradle Java build</text>
+  <text x="658" y="220" font-family="sans-serif" font-size="12.5" fill="#555">• Rootless A11y self-healing</text>
+  <text x="658" y="242" font-family="sans-serif" font-size="12.5" fill="#555">• Phone &amp; tablet seamless sync</text>
+
+  <rect x="640" y="352" width="216" height="122" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="658" y="384" font-family="sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">Plugin Ecosystem</text>
+  <text x="658" y="410" font-family="sans-serif" font-size="12" fill="#555">• Starry Music: DLNA/Lyrics/FTP</text>
+  <text x="658" y="432" font-family="sans-serif" font-size="12" fill="#555">• Study/Idle tracker by creator</text>
+  <text x="658" y="454" font-family="sans-serif" font-size="12" fill="#555">• Away-time retroactive tagging</text>
+
+  <rect x="44" y="514" width="812" height="72" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="145" y="544" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#1a1a1a">0 Deps</text>
+  <text x="145" y="568" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#666">Pure Native Node.js Hub</text>
+  <line x1="250" y1="528" x2="250" y2="572" stroke="#ddd" stroke-width="1.5"/>
+  <text x="355" y="544" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#1a1a1a">4 Devices</text>
+  <text x="355" y="568" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#666">Win · Mac · Phone · Tablet</text>
+  <line x1="460" y1="528" x2="460" y2="572" stroke="#ddd" stroke-width="1.5"/>
+  <text x="565" y="544" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#1a1a1a">14 MCP</text>
+  <text x="565" y="568" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#666">Native AI Control Tools</text>
+  <line x1="670" y1="528" x2="670" y2="572" stroke="#ddd" stroke-width="1.5"/>
+  <text x="760" y="544" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#a68642">3 Tiers</text>
+  <text x="760" y="568" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#666">TLS → Socket → ADB</text>
+</svg>

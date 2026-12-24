@@ -1,4 +1,4 @@
-export const TRACK_LENGTH = 192;
+export const TRACK_LENGTH = 216;
 export const TILE_WIDTH = 12;
 export const SLOT_WRAP_BUFFER = 12;
 
@@ -22,7 +22,8 @@ export const ARRIVAL_THRESHOLD = 0.3;
 export const WORLD_SECTIONS = [
   { id: "awards", anchor: 46, rangeStart: 32 },
   { id: "projects", anchor: 84, rangeStart: 70 },
-  { id: "home", anchor: 0, rangeStart: 174 },
+  { id: "experience", anchor: 184, rangeStart: 170 },
+  { id: "home", anchor: 0, rangeStart: 202 },
 ];
 
 // Every exhibit owns its own circular slot. Sections are navigation ranges only.
@@ -41,8 +42,8 @@ export const EXHIBIT_LAYOUT = {
     items: [84, 108, 132, 156],
   },
   experience: {
-    sign: 168,
-    items: [],
+    sign: 172,
+    items: [184],
   },
 };
 

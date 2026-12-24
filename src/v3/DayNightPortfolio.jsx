@@ -5,11 +5,8 @@ import ProjectMedia from "./ProjectMedia";
 import referenceLicense from "./assets/reference/LICENSE.txt?url&no-inline";
 import catAttribution from "./assets/cat/ATTRIBUTION.txt?url&no-inline";
 import {
-  awards,
-  experiences,
+  getContent,
   palettes,
-  profile,
-  projects,
   SECTION_ORDER,
   sections,
 } from "./content";
@@ -20,11 +17,27 @@ const SECTION_BY_ID = Object.fromEntries(
   sections.map((section) => [section.id, section]),
 );
 
+const getInitialLang = () => {
+  if (typeof window === "undefined") return "zh";
+
+  const param = new URLSearchParams(window.location.search).get("lang");
+  if (param === "en" || param === "zh") return param;
+
+  try {
+    const saved = window.localStorage.getItem("v3-lang");
+    if (saved === "en" || saved === "zh") return saved;
+  } catch {
+    // Language switcher remains usable even when persistence is unavailable.
+  }
+
+  return "zh";
+};
+
 const getSectionFromHash = () => {
   if (typeof window === "undefined") return "home";
 
   const hashId = window.location.hash.replace(/^#/, "");
-  const pathId = window.location.pathname.match(/\/v3\/(home|awards|projects)\/?$/)?.[1];
+  const pathId = window.location.pathname.match(/\/v3\/(home|awards|projects|experience)\/?$/)?.[1];
   const requestedId = hashId || pathId;
 
   return sections.find((section) => section.id === requestedId || section.hash === `#${requestedId}`)?.id ?? "home";
@@ -60,9 +73,9 @@ const updateHash = (sectionId) => {
   const section = SECTION_BY_ID[sectionId];
   if (!section || typeof window === "undefined") return;
 
-  if (window.location.hash !== section.hash || /\/v3\/(home|awards|projects)\/?$/.test(window.location.pathname)) {
+  if (window.location.hash !== section.hash || /\/v3\/(home|awards|projects|experience)\/?$/.test(window.location.pathname)) {
     const basePath = window.location.pathname
-      .replace(/\/(home|awards|projects)\/?$/, "")
+      .replace(/\/(home|awards|projects|experience)\/?$/, "")
       .replace(/\/$/, "") || "/v3";
     window.history.replaceState(null, "", `${basePath}${window.location.search}${section.hash}`);
   }
@@ -171,31 +184,40 @@ function ExhibitMark({ kind }) {
   return <div aria-hidden="true" className="v3-exhibit-mark">{glyphs[kind] ?? "•"}</div>;
 }
 
-const TIMELINE_STOPS = [
-  ...awards.map((item, index) => ({
-    id: item.id,
-    sectionId: "awards",
-    x: EXHIBIT_LAYOUT.awards.items[index],
-    date: item.timelineDate ?? item.date,
-    label: item.timelineLabel ?? item.title,
-  })),
-  ...projects.map((item, index) => ({
-    id: item.id,
-    sectionId: "projects",
-    x: EXHIBIT_LAYOUT.projects.items[index],
-    date: item.timelineDate ?? "",
-    label: item.timelineLabel ?? item.title,
-  })),
-];
+function buildTimelineStops(localizedAwards, localizedProjects, localizedExperiences) {
+  return [
+    ...localizedAwards.map((item, index) => ({
+      id: item.id,
+      sectionId: "awards",
+      x: EXHIBIT_LAYOUT.awards.items[index],
+      date: item.timelineDate ?? item.date,
+      label: item.timelineLabel ?? item.title,
+    })),
+    ...localizedProjects.map((item, index) => ({
+      id: item.id,
+      sectionId: "projects",
+      x: EXHIBIT_LAYOUT.projects.items[index],
+      date: item.timelineDate ?? "",
+      label: item.timelineLabel ?? item.title,
+    })),
+    ...localizedExperiences.map((item, index) => ({
+      id: item.id,
+      sectionId: "experience",
+      x: EXHIBIT_LAYOUT.experience.items[index],
+      date: item.timelineDate ?? item.date,
+      label: item.timelineLabel ?? item.title,
+    })),
+  ];
+}
 
-function computeTimelinePercent(wrappedX) {
-  const n = TIMELINE_STOPS.length;
+function computeTimelinePercent(wrappedX, stops) {
+  const n = stops.length;
   if (n <= 1) return 0;
-  if (wrappedX <= TIMELINE_STOPS[0].x) return 0;
-  if (wrappedX >= TIMELINE_STOPS[n - 1].x) return 100;
+  if (wrappedX <= stops[0].x) return 0;
+  if (wrappedX >= stops[n - 1].x) return 100;
   for (let i = 0; i < n - 1; i += 1) {
-    const a = TIMELINE_STOPS[i].x;
-    const b = TIMELINE_STOPS[i + 1].x;
+    const a = stops[i].x;
+    const b = stops[i + 1].x;
     if (wrappedX >= a && wrappedX <= b) {
       const t = (wrappedX - a) / Math.max(0.001, b - a);
       return ((i + t) / (n - 1)) * 100;
@@ -204,8 +226,36 @@ function computeTimelinePercent(wrappedX) {
   return 0;
 }
 
-function ProjectTimeline({ active, dotRef, activeStopIndex, onSelectStop }) {
-  const n = TIMELINE_STOPS.length;
+function LanguageSwitcher({ lang, onChangeLang }) {
+  return (
+    <div
+      aria-label="Language"
+      className="v3-lang-switch"
+      data-block-game-touch
+      role="group"
+    >
+      <button
+        aria-pressed={lang === "zh"}
+        className={lang === "zh" ? "is-active" : ""}
+        onClick={() => onChangeLang("zh")}
+        type="button"
+      >
+        中文
+      </button>
+      <button
+        aria-pressed={lang === "en"}
+        className={lang === "en" ? "is-active" : ""}
+        onClick={() => onChangeLang("en")}
+        type="button"
+      >
+        EN
+      </button>
+    </div>
+  );
+}
+
+function ProjectTimeline({ active, dotRef, activeStopIndex, onSelectStop, stops }) {
+  const n = stops.length;
 
   return (
     <div
@@ -221,7 +271,7 @@ function ProjectTimeline({ active, dotRef, activeStopIndex, onSelectStop }) {
           ref={dotRef}
           style={{ left: "0%" }}
         />
-        {TIMELINE_STOPS.map((stop, index) => {
+        {stops.map((stop, index) => {
           const pct = (index / Math.max(1, n - 1)) * 100;
           const isCurrent = index === activeStopIndex;
           return (
@@ -277,7 +327,18 @@ function FooterNav({ activeSection, onNavigate }) {
   );
 }
 
-function FallbackPortfolio({ activeTheme, activeSection, onNavigate, onOpenAward, onOpenExperience, onOpenProject }) {
+function FallbackPortfolio({
+  activeTheme,
+  activeSection,
+  awards,
+  experiences,
+  onNavigate,
+  onOpenAward,
+  onOpenExperience,
+  onOpenProject,
+  profile,
+  projects,
+}) {
   useEffect(() => {
     document.getElementById(activeSection)?.scrollIntoView({ block: "start", behavior: "instant" });
   }, [activeSection]);
@@ -321,13 +382,14 @@ function FallbackPortfolio({ activeTheme, activeSection, onNavigate, onOpenAward
 
 export default function DayNightPortfolio() {
   const [initialSection] = useState(getSectionFromHash);
+  const [lang, setLang] = useState(getInitialLang);
   const [activeSection, setActiveSection] = useState(initialSection);
   const [activeTheme, setActiveTheme] = useState("day");
   const [selectedCredits, setSelectedCredits] = useState(false);
   const [navigationRequest, setNavigationRequest] = useState(null);
-  const [selectedAward, setSelectedAward] = useState(null);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [selectedExperience, setSelectedExperience] = useState(null);
+  const [selectedAwardId, setSelectedAwardId] = useState(null);
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [selectedExperienceId, setSelectedExperienceId] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [webglSupported, setWebglSupported] = useState(canUseWebGL);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -340,6 +402,34 @@ export default function DayNightPortfolio() {
   const modalOpenerRef = useRef(null);
   const navigationNonceRef = useRef(0);
 
+  const localized = useMemo(() => getContent(lang), [lang]);
+  const timelineStops = useMemo(
+    () => buildTimelineStops(localized.awards, localized.projects, localized.experiences),
+    [localized.awards, localized.experiences, localized.projects],
+  );
+  const selectedAward = useMemo(
+    () => localized.awards.find((item) => item.id === selectedAwardId) ?? null,
+    [localized.awards, selectedAwardId],
+  );
+  const selectedProject = useMemo(
+    () => localized.projects.find((item) => item.id === selectedProjectId) ?? null,
+    [localized.projects, selectedProjectId],
+  );
+  const selectedExperience = useMemo(
+    () => localized.experiences.find((item) => item.id === selectedExperienceId) ?? null,
+    [localized.experiences, selectedExperienceId],
+  );
+
+  useEffect(() => {
+    document.documentElement.lang = localized.htmlLang;
+    document.title = localized.documentTitle;
+    try {
+      window.localStorage.setItem("v3-lang", lang);
+    } catch {
+      // Language preference remains usable even when persistence is unavailable.
+    }
+  }, [lang, localized.documentTitle, localized.htmlLang]);
+
   const palette = palettes[activeTheme];
   const modal = useMemo(() => (
     selectedProject
@@ -349,16 +439,16 @@ export default function DayNightPortfolio() {
         : selectedExperience
           ? { item: selectedExperience, type: "experience" }
           : selectedCredits
-            ? { type: "credits", item: { id: "credits", title: "Sources & credits", detail: "Portfolio for 蒋昱 (Yu Jiang). Gallery design, 3D models and ink rendering adapted from Suzuran555 / MyProfile v3 & PenguinDevs / Jason Yi (MIT). Toon Cat FREE by Omabuarts Studio (CC BY 4.0), adapted with monochrome palettes and animation blending. Just Another Hand by Astigmatic (AOETI) (Apache 2.0); Patrick Hand by Patrick Wagesreiter (OFL 1.1); LXGW WenKai (OFL 1.1).", links: [{label:"MyProfile v3 template",href:"https://github.com/Suzuran555/MyProfile"},{label:"Reference source · MIT",href:"https://github.com/PenguinDevs/PortfolioSite"},{label:"Cat · CC BY 4.0",href:"https://sketchfab.com/3d-models/toon-cat-free-b2bd1ee7858444bda366110a2d960386"},{label:"MIT license",href:referenceLicense},{label:"Model attribution",href:catAttribution}] } }
+            ? { type: "credits", item: { id: "credits", title: "Sources & credits", detail: localized.ui.creditsDetail, links: [{label:"MyProfile v3 template",href:"https://github.com/Suzuran555/MyProfile"},{label:"Reference source · MIT",href:"https://github.com/PenguinDevs/PortfolioSite"},{label:"Cat · CC BY 4.0",href:"https://sketchfab.com/3d-models/toon-cat-free-b2bd1ee7858444bda366110a2d960386"},{label:"MIT license",href:referenceLicense},{label:"Model attribution",href:catAttribution}] } }
             : null
-  ), [selectedAward, selectedExperience, selectedProject, selectedCredits]);
+  ), [localized.ui.creditsDetail, selectedAward, selectedExperience, selectedProject, selectedCredits]);
 
   const closeModal = useCallback(() => {
     const opener = modalOpenerRef.current;
     setSelectedCredits(false);
-    setSelectedAward(null);
-    setSelectedProject(null);
-    setSelectedExperience(null);
+    setSelectedAwardId(null);
+    setSelectedProjectId(null);
+    setSelectedExperienceId(null);
 
     window.setTimeout(() => {
       if (opener instanceof HTMLElement && document.contains(opener)) opener.focus();
@@ -374,17 +464,17 @@ export default function DayNightPortfolio() {
 
   const openAward = useCallback((award) => {
     rememberOpener();
-    setSelectedAward(award);
+    setSelectedAwardId(award?.id ?? null);
   }, [rememberOpener]);
 
   const openProject = useCallback((project) => {
     rememberOpener();
-    setSelectedProject(project);
+    setSelectedProjectId(project?.id ?? null);
   }, [rememberOpener]);
 
   const openExperience = useCallback((experience) => {
     rememberOpener();
-    setSelectedExperience(experience);
+    setSelectedExperienceId(experience?.id ?? null);
   }, [rememberOpener]);
 
   const fallback = !webglSupported;
@@ -411,14 +501,14 @@ export default function DayNightPortfolio() {
   }, [commitSection, fallback]);
 
   const handlePlayerXChange = useCallback((wrappedX) => {
-    const pct = computeTimelinePercent(wrappedX);
+    const pct = computeTimelinePercent(wrappedX, timelineStops);
     if (timelineDotRef.current) {
       timelineDotRef.current.style.left = `${pct}%`;
     }
     let nearest = 0;
     let bestDist = Infinity;
-    for (let i = 0; i < TIMELINE_STOPS.length; i += 1) {
-      const d = Math.abs(wrappedX - TIMELINE_STOPS[i].x);
+    for (let i = 0; i < timelineStops.length; i += 1) {
+      const d = Math.abs(wrappedX - timelineStops[i].x);
       if (d < bestDist) {
         bestDist = d;
         nearest = i;
@@ -428,7 +518,7 @@ export default function DayNightPortfolio() {
       activeProjectIndexRef.current = nearest;
       setActiveProjectIndex(nearest);
     }
-  }, []);
+  }, [timelineStops]);
 
   useEffect(() => {
     document.documentElement.classList.add("v3-document");
@@ -537,15 +627,20 @@ export default function DayNightPortfolio() {
           <FallbackPortfolio
             activeTheme={activeTheme}
             activeSection={activeSection}
+            awards={localized.awards}
+            experiences={localized.experiences}
             onNavigate={requestNavigation}
             onOpenAward={openAward}
             onOpenExperience={openExperience}
             onOpenProject={openProject}
+            profile={localized.profile}
+            projects={localized.projects}
           />
         ) : (
           <WorldErrorBoundary onError={() => setWebglSupported(false)}>
             <WorldScene
               activeTheme={activeTheme}
+              lang={lang}
               onToggleTheme={toggleTheme}
               onReady={onWorldReady}
               blocked={Boolean(modal)}
@@ -561,13 +656,16 @@ export default function DayNightPortfolio() {
           </WorldErrorBoundary>
         )}
 
+        <LanguageSwitcher lang={lang} onChangeLang={setLang} />
+
         {!fallback ? (
           <>
             <ProjectTimeline
-              active={activeSection === "awards" || activeSection === "projects"}
+              active={activeSection === "awards" || activeSection === "projects" || activeSection === "experience"}
               activeStopIndex={activeProjectIndex}
               dotRef={timelineDotRef}
               onSelectStop={(sec, x) => requestNavigation(sec, 0, x)}
+              stops={timelineStops}
             />
             {showTouchHint && !isLoading ? <div className="v3-touch-tutorial" aria-label="Movement tutorial"><span>←<br/>Hold to walk</span><span>↔<br/>Swipe to explore</span><span>→<br/>Hold to walk</span></div> : null}
             <FooterNav activeSection={activeSection} onNavigate={requestNavigation} />
